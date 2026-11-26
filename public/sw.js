@@ -1,13 +1,13 @@
-const CACHE_NAME = 'shithead-cache-v12';
+const CACHE_NAME = 'shithead-cache-v13';
 const URLS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/favicon.png',
-  '/apple-touch-icon.png',
-  '/lobby_hero.png',
-  '/lobby_guatemala.jpg',
-  '/lobby_guatemala_gen.jpg',
-  '/manifest.json'
+  '/shithead/',
+  '/shithead/index.html',
+  '/shithead/favicon.png',
+  '/shithead/apple-touch-icon.png',
+  '/shithead/lobby_hero.png',
+  '/shithead/lobby_guatemala.jpg',
+  '/shithead/lobby_guatemala_gen.jpg',
+  '/shithead/manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -44,6 +44,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('/socket.io/')) return;
   event.respondWith(
     fetch(event.request).catch(() => {
       return caches.match(event.request);

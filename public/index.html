@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="משחק שיטהד אונליין בזמן אמת עם חברים או מול המחשב.">
   <title>שיטהד אונליין</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/shithead/favicon.png">
+  <link rel="apple-touch-icon" href="/shithead/apple-touch-icon.png">
+  <link rel="manifest" href="/shithead/manifest.json">
   <meta name="theme-color" content="#020617">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,10 +16,10 @@
   
   <!-- Open Graph / Facebook / WhatsApp Rich Previews -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://shithead-d1aad.web.app/">
+  <meta property="og:url" content="https://www.shaharsolutions.com/shithead">
   <meta property="og:title" content="שיטהד אונליין – משחק קלפים בזמן אמת">
   <meta property="og:description" content="משחק קלפים אסטרטגי וטקטי בזמן אמת מול חברים או מול המחשב. פותח ע״י שחר פתרונות דיגיטליים.">
-  <meta property="og:image" content="https://shithead-d1aad.web.app/og-image-fb.png">
+  <meta property="og:image" content="https://www.shaharsolutions.com/shithead/og-image-fb.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,10 +27,10 @@
 
   <!-- Twitter Cards -->
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://shithead-d1aad.web.app/">
+  <meta property="twitter:url" content="https://www.shaharsolutions.com/shithead">
   <meta property="twitter:title" content="שיטהד אונליין – משחק קלפים בזמן אמת">
   <meta property="twitter:description" content="משחק קלפים אסטרטגי וטקטי בזמן אמת מול חברים או מול המחשב. פותח ע״י שחר פתרונות דיגיטליים.">
-  <meta property="twitter:image" content="https://shithead-d1aad.web.app/og-image-fb.png">
+  <meta property="twitter:image" content="https://www.shaharsolutions.com/shithead/og-image-fb.png">
   <script>
     if (window.location.protocol === 'file:') {
       window.location.replace('http://localhost:3000/');
@@ -51,7 +51,7 @@
   </script>
   <script>
     (function () {
-      var path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      var path = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/^shithead(?:\/|$)/i, '').toLowerCase();
       var hash = window.location.hash.replace(/^#+/, '').toLowerCase();
       var params = new URLSearchParams(window.location.search);
       var bgParam = (params.get('bg') || params.get('v') || '').toLowerCase();
@@ -93,14 +93,14 @@
       background:
         linear-gradient(90deg, rgba(3, 7, 18, 0.96) 0%, rgba(9, 14, 28, 0.8) 42%, rgba(9, 14, 28, 0.34) 100%),
         linear-gradient(180deg, rgba(3, 7, 18, 0.14) 0%, rgba(3, 7, 18, 0.76) 100%),
-        url('/lobby_hero.png') center / cover no-repeat,
+        url('/shithead/lobby_hero.png') center / cover no-repeat,
         #050914;
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
     }
 
     html.lobby-theme-gt .lobby-shell,
     html.lobby-theme-gt-gen .lobby-shell {
-      --lobby-bg-image: url('/lobby_guatemala.jpg');
+      --lobby-bg-image: url('/shithead/lobby_guatemala.jpg');
       background:
         linear-gradient(180deg, rgba(3, 7, 18, 0.12) 0%, rgba(3, 7, 18, 0.28) 52%, rgba(3, 7, 18, 0.84) 100%),
         linear-gradient(90deg, rgba(3, 7, 18, 0.45) 0%, rgba(9, 14, 28, 0.18) 55%, rgba(9, 14, 28, 0.35) 100%),
@@ -109,7 +109,7 @@
     }
 
     html.lobby-theme-gt-gen .lobby-shell {
-      --lobby-bg-image: url('/lobby_guatemala_gen.jpg');
+      --lobby-bg-image: url('/shithead/lobby_guatemala_gen.jpg');
     }
 
     .lobby-panel {
@@ -178,7 +178,7 @@
         min-height: auto;
         background:
           linear-gradient(180deg, rgba(3, 7, 18, 0.48) 0%, rgba(3, 7, 18, 0.9) 34%, rgba(3, 7, 18, 0.98) 100%),
-          url('/lobby_hero.png') center top / min(92vw, 480px) auto no-repeat,
+          url('/shithead/lobby_hero.png') center top / min(92vw, 480px) auto no-repeat,
           #050914;
       }
 
@@ -1122,7 +1122,7 @@
     <!-- Title / Logo Header -->
     <header class="text-center pt-12 sm:pt-2 pb-0 sm:pb-1">
       <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center justify-center gap-2">
-        <img src="/favicon.png" alt="שיטהד לוגו" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_8px_rgba(212,175,55,0.25)] select-none">
+        <img src="/shithead/favicon.png" alt="שיטהד לוגו" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_8px_rgba(212,175,55,0.25)] select-none">
         <span>שיטהד אונליין</span>
       </h1>
       <p class="text-xs text-slate-400 mt-1">משחק קלפים טקטי בזמן אמת</p>
@@ -1482,27 +1482,6 @@
     </footer>
 
   </div>
-
-  <!-- Firebase App & Analytics SDKs from CDN (ES Modules) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyAl0OIRMFh8W4H6EtCY_NRBbkO80YpBfNQ",
-      authDomain: "shithead-d1aad.firebaseapp.com",
-      projectId: "shithead-d1aad",
-      storageBucket: "shithead-d1aad.firebasestorage.app",
-      messagingSenderId: "999225193371",
-      appId: "1:999225193371:web:5f0233c502a6c9643fa73e",
-      measurementId: "G-22M357GWM7"
-    };
-
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-  </script>
 
   <!-- Socket.IO library from CDN -->
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
@@ -2326,10 +2305,11 @@
       // Connect to websocket server
       function connectSocket() {
         if (socket) return;
-        // If hosted on Firebase, connect directly to Cloud Run backend. Otherwise, localhost or same-origin.
-        const socketUrl = (window.location.hostname.endsWith('firebaseapp.com') || window.location.hostname.endsWith('web.app'))
-          ? 'https://shithead-server-999225193371.us-central1.run.app'
-          : (window.location.protocol === 'file:' ? 'http://localhost:3000' : undefined);
+        // Connect directly to Hetzner backend for native WebSocket support; use local origin in development.
+        const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        const socketUrl = window.location.protocol === 'file:'
+          ? 'http://localhost:3000'
+          : (isLocalhost ? undefined : 'https://roam-server.shaharsolutions.com');
         
         const clientHints = {
           timezone: (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : '',
@@ -2337,6 +2317,7 @@
         };
 
         socket = io(socketUrl, {
+          path: '/shithead/socket.io',
           transports: ['polling', 'websocket'],
           auth: {
             clientHints
@@ -3565,7 +3546,7 @@
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').then((reg) => {
+          navigator.serviceWorker.register('/shithead/sw.js', { scope: '/shithead/' }).then((reg) => {
             reg.update().catch(() => {});
           }).catch(() => {});
         });

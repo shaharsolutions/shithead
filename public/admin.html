@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>שיטהד אונליין – פאנל ניהול</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/shithead/favicon.png">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,7 +142,7 @@
     <header class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-6 rounded-2xl glass mb-8 border border-slate-800/80 shadow-2xl">
       <div class="flex items-center gap-3">
         <div class="relative w-12 h-12 bg-slate-950/80 rounded-xl flex items-center justify-center border border-slate-800 shadow-inner">
-          <img src="/favicon.png" alt="שיטהד" class="w-9 h-9 object-contain">
+          <img src="/shithead/favicon.png" alt="שיטהד" class="w-9 h-9 object-contain">
           <!-- Live Indicator Badge -->
           <span class="absolute -top-1 -left-1 w-3.5 h-3.5 bg-green-500 border-2 border-slate-900 rounded-full pulse-green"></span>
         </div>
@@ -163,7 +163,7 @@
         </div>
 
         <!-- Back to Game Link -->
-        <a href="/" class="flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 hover:text-white text-slate-300 border border-slate-700/80 rounded-xl transition duration-200 shadow-md">
+        <a href="/shithead/" class="flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 hover:text-white text-slate-300 border border-slate-700/80 rounded-xl transition duration-200 shadow-md">
           <span>חזרה למשחק</span>
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -619,11 +619,18 @@
     let currentFilteredLocations = [];
 
     function initAdminConnection(password) {
-      const socketUrl = window.location.protocol === 'file:' ? 'http://localhost:3000' : undefined;
+      const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const socketUrl = window.location.protocol === 'file:'
+        ? 'http://localhost:3000'
+        : (isLocalhost ? undefined : 'https://roam-server.shaharsolutions.com');
 
       if (!socket) {
         // Initialize socket without connecting immediately
-        socket = io(socketUrl, { autoConnect: false });
+        socket = io(socketUrl, {
+          path: '/shithead/socket.io',
+          transports: ['polling', 'websocket'],
+          autoConnect: false
+        });
       }
       
       if (!socket.connected) {

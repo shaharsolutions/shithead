@@ -3,33 +3,79 @@ const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
 const fs = require('fs');
-const admin = require('firebase-admin');
+
+const rawBasePath = (process.env.BASE_PATH !== undefined ? process.env.BASE_PATH : '/shithead').trim();
+const BASE_PATH = rawBasePath === '' || rawBasePath === '/' ? '' : '/' + rawBasePath.replace(/^\/+|\/+$/g, '');
+const SOCKET_PATH = BASE_PATH ? `${BASE_PATH}/socket.io` : '/socket.io';
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
 const app = express();
+app.set('trust proxy', true);
 const server = http.createServer(app);
 const io = new Server(server, {
+  path: SOCKET_PATH,
   cors: { origin: "*" }
 });
 
+const HOST = process.env.HOST || '0.0.0.0';
 const PORT = process.env.PORT || 3000;
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 4;
 
-// Serve static files from root directory first, then public directory
-app.use(express.static(__dirname));
-app.use(express.static(path.join(__dirname, 'public')));
+function setNoCache(res) {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+}
 
-// Route to serve the admin dashboard
-app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
-});
+const healthHandler = (req, res) => {
+  res.json({
+    ok: true,
+    service: 'shithead',
+    basePath: BASE_PATH || '/',
+    activeConnections: io.engine.clientsCount,
+    activeRooms: rooms.size
+  });
+};
 
-// Fallback to index.html for all other routes
-app.get('*', (req, res) => {
-  const rootIndex = path.join(__dirname, 'index.html');
-  const publicIndex = path.join(__dirname, 'public', 'index.html');
-  res.sendFile(fs.existsSync(rootIndex) ? rootIndex : publicIndex);
-});
+app.get('/health', healthHandler);
+if (BASE_PATH) {
+  app.get(`${BASE_PATH}/health`, healthHandler);
+}
+
+function createAppRouter() {
+  const router = express.Router();
+
+  router.get('/sw.js', (req, res) => {
+    setNoCache(res);
+    res.sendFile(path.join(PUBLIC_DIR, 'sw.js'));
+  });
+
+  router.get('/admin', (req, res) => {
+    setNoCache(res);
+    res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
+  });
+
+  router.use(express.static(PUBLIC_DIR, {
+    index: false,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.html') || filePath.endsWith('sw.js')) {
+        setNoCache(res);
+      }
+    }
+  }));
+
+  router.get('*', (req, res) => {
+    setNoCache(res);
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  });
+
+  return router;
+}
+
+const appRouter = createAppRouter();
+if (BASE_PATH) {
+  app.use(BASE_PATH, appRouter);
+}
+app.use('/', appRouter);
 
 // ═══════════════════════════════════════════
 //  GAME ENGINE TYPES & CONSTANTS
@@ -428,130 +474,55 @@ function computeLocationStats(locationsList = [], activeMap = new Map()) {
   };
 }
 
-const STATS_FILE = path.join(__dirname, 'stats.json');
+const STATS_FILE = process.env.STATS_FILE || path.join(__dirname, 'stats.json');
 
-const { getFirestore } = require('firebase-admin/firestore');
-
-let db = null;
-let useFirestore = false;
-
-const isGoogleCloud = !!process.env.K_SERVICE || !!process.env.GOOGLE_CLOUD_PROJECT;
-const hasGoogleCreds = !!process.env.GOOGLE_APPLICATION_CREDENTIALS;
-const hasServiceAccount = !!process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-
-if (isGoogleCloud || hasGoogleCreds) {
-  try {
-    // 1. Try to initialize using Application Default Credentials (ADC) - works on Cloud Run
-    admin.initializeApp();
-    db = getFirestore();
-    useFirestore = true;
-    console.log('Firebase Admin SDK initialized using Application Default Credentials.');
-  } catch (e) {
-    console.error('Failed to initialize Firebase Admin with default credentials:', e);
+function ensureStatsDir() {
+  const dir = path.dirname(STATS_FILE);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
   }
-} else if (hasServiceAccount) {
-  try {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount)
-    });
-    db = getFirestore();
-    useFirestore = true;
-    console.log('Firebase Admin SDK initialized using FIREBASE_SERVICE_ACCOUNT_JSON environment variable.');
-  } catch (err) {
-    console.error('Failed to initialize Firebase Admin with service account JSON env variable:', err);
-  }
-} else {
-  console.warn('Firebase Admin credentials not found. Falling back to local stats.json file persistence.');
 }
 
 async function saveStats() {
-  if (useFirestore) {
-    try {
-      await db.collection('metadata').doc('stats').set({
-        totalConnections: stats.totalConnections,
-        uniqueUsers: Array.from(stats.uniqueUsers),
-        totalGamesCount: stats.totalGamesCount,
-        computerGamesCount: stats.computerGamesCount,
-        friendGamesCount: stats.friendGamesCount,
-        recentLocations: stats.recentLocations.slice(-200),
-        lastUpdated: new Date().toISOString()
-      }, { merge: true });
-    } catch (err) {
-      console.error('Failed to save stats to Firestore:', err);
-    }
-  } else {
-    try {
-      const dataToSave = {
-        totalConnections: stats.totalConnections,
-        uniqueUsers: Array.from(stats.uniqueUsers),
-        totalGamesCount: stats.totalGamesCount,
-        computerGamesCount: stats.computerGamesCount,
-        friendGamesCount: stats.friendGamesCount,
-        historyLog: stats.historyLog,
-        recentLocations: stats.recentLocations.slice(-500)
-      };
-      fs.writeFileSync(STATS_FILE, JSON.stringify(dataToSave, null, 2), 'utf8');
-    } catch (err) {
-      console.error('Failed to save stats to file:', err);
-    }
+  try {
+    ensureStatsDir();
+    const dataToSave = {
+      totalConnections: stats.totalConnections,
+      uniqueUsers: Array.from(stats.uniqueUsers),
+      totalGamesCount: stats.totalGamesCount,
+      computerGamesCount: stats.computerGamesCount,
+      friendGamesCount: stats.friendGamesCount,
+      historyLog: stats.historyLog,
+      recentLocations: stats.recentLocations.slice(-500),
+      lastUpdated: new Date().toISOString()
+    };
+    const tmpFile = `${STATS_FILE}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(dataToSave, null, 2), 'utf8');
+    fs.renameSync(tmpFile, STATS_FILE);
+  } catch (err) {
+    console.error('Failed to save stats to file:', err);
   }
 }
 
 async function loadStats() {
-  if (useFirestore) {
-    try {
-      const statsDoc = await db.collection('metadata').doc('stats').get();
-      if (statsDoc.exists) {
-        const data = statsDoc.data();
-        stats.totalConnections = data.totalConnections || 0;
-        stats.uniqueUsers = new Set(data.uniqueUsers || []);
-        stats.totalGamesCount = data.totalGamesCount || 0;
-        stats.computerGamesCount = data.computerGamesCount || 0;
-        stats.friendGamesCount = data.friendGamesCount || 0;
-        stats.recentLocations = (data.recentLocations || []).map(r => ({ ...r, isOnline: false }));
-        console.log('Successfully loaded stats from Firestore metadata document.');
-      } else {
-        console.log('Firestore stats document not found. Creating it.');
-        await saveStats();
-      }
-
-      // Load last 2000 logs ordered by timestamp descending, then reverse to oldest first
-      const logsSnapshot = await db.collection('logs')
-        .orderBy('timestamp', 'desc')
-        .limit(2000)
-        .get();
-      
-      const loadedLogs = [];
-      logsSnapshot.forEach(doc => {
-        loadedLogs.push(doc.data());
-      });
-      
-      stats.historyLog = loadedLogs.reverse();
-      console.log('Successfully loaded logs from Firestore. Total logs:', stats.historyLog.length);
-    } catch (err) {
-      console.error('Failed to load stats/logs from Firestore:', err);
+  try {
+    if (fs.existsSync(STATS_FILE)) {
+      const data = fs.readFileSync(STATS_FILE, 'utf8');
+      const loaded = JSON.parse(data);
+      stats.totalConnections = loaded.totalConnections || 0;
+      stats.uniqueUsers = new Set(loaded.uniqueUsers || []);
+      stats.totalGamesCount = loaded.totalGamesCount || 0;
+      stats.computerGamesCount = loaded.computerGamesCount || 0;
+      stats.friendGamesCount = loaded.friendGamesCount || 0;
+      stats.historyLog = loaded.historyLog || [];
+      stats.recentLocations = (loaded.recentLocations || []).map(r => ({ ...r, isOnline: false }));
+      console.log(`Successfully loaded stats from ${STATS_FILE}. Total logs:`, stats.historyLog.length);
+    } else {
+      await saveStats();
+      console.log(`Created initial stats file at ${STATS_FILE}.`);
     }
-  } else {
-    try {
-      if (fs.existsSync(STATS_FILE)) {
-        const data = fs.readFileSync(STATS_FILE, 'utf8');
-        const loaded = JSON.parse(data);
-        stats.totalConnections = loaded.totalConnections || 0;
-        stats.uniqueUsers = new Set(loaded.uniqueUsers || []);
-        stats.totalGamesCount = loaded.totalGamesCount || 0;
-        stats.computerGamesCount = loaded.computerGamesCount || 0;
-        stats.friendGamesCount = loaded.friendGamesCount || 0;
-        stats.historyLog = loaded.historyLog || [];
-        stats.recentLocations = (loaded.recentLocations || []).map(r => ({ ...r, isOnline: false }));
-        console.log('Successfully loaded stats from file. Total logs:', stats.historyLog.length);
-      } else {
-        saveStats();
-        console.log('Created initial stats file.');
-      }
-    } catch (err) {
-      console.error('Failed to load stats from file:', err);
-    }
+  } catch (err) {
+    console.error('Failed to load stats from file:', err);
   }
 }
 
@@ -572,19 +543,7 @@ async function addLog(type, message, meta = null) {
     stats.historyLog.shift();
   }
 
-  if (useFirestore) {
-    try {
-      await db.collection('logs').add(logEntry);
-      await saveStats();
-    } catch (err) {
-      console.error('Failed to save log to Firestore:', err);
-    }
-  } else {
-    const thirtyFiveDaysAgo = Date.now() - 35 * 24 * 60 * 60 * 1000;
-    stats.historyLog = stats.historyLog.filter(log => new Date(log.timestamp).getTime() > thirtyFiveDaysAgo);
-    saveStats();
-  }
-
+  await saveStats();
   broadcastAdminStats();
 }
 
@@ -1778,13 +1737,26 @@ server.on('error', (err) => {
     console.warn(`Port ${currentPort} is in use, trying port ${currentPort + 1}...`);
     currentPort += 1;
     setTimeout(() => {
-      server.listen(currentPort);
+      server.listen(currentPort, HOST);
     }, 100);
   } else {
     throw err;
   }
 });
 
-server.listen(currentPort, () => {
-  console.log(`Server is running on http://localhost:${currentPort}`);
+server.listen(currentPort, HOST, () => {
+  console.log(`Server is running on http://${HOST}:${currentPort}${BASE_PATH || '/'}`);
 });
+
+function shutdown(signal) {
+  console.log(`Received ${signal}, saving stats and shutting down...`);
+  saveStats().finally(() => {
+    io.close(() => {
+      server.close(() => process.exit(0));
+    });
+    setTimeout(() => process.exit(0), 3000).unref();
+  });
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
