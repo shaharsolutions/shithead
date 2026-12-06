@@ -1539,6 +1539,125 @@ button {
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   4.5 EDITORIAL FAQ & RULES SECTION (ORGANIC SEO + HELPFUL GUIDE)
+   ═══════════════════════════════════════════════════════════════ */
+.faq-section {
+  padding-block: clamp(64px, 8vw, 104px);
+}
+
+.faq-wrap {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.faq-intro {
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin-inline: auto;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background-color: var(--cream-soft);
+  border: 1px solid rgba(99, 81, 66, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(35, 29, 24, 0.04);
+  transition-property: border-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out-snappy);
+}
+
+.faq-item[open] {
+  border-color: rgba(67, 86, 60, 0.34);
+  box-shadow:
+    0 2px 6px rgba(35, 29, 24, 0.05),
+    0 12px 26px -12px rgba(35, 29, 24, 0.12);
+}
+
+.faq-question {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 16px 22px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  user-select: none;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  color: var(--olive-deep);
+}
+
+.faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: var(--cream);
+  border: 1px solid rgba(99, 81, 66, 0.18);
+  color: var(--olive-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition-property: transform, background-color, color;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out-snappy);
+}
+
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  background-color: var(--olive);
+  border-color: var(--olive);
+  color: #FFFBF6;
+}
+
+.faq-answer {
+  padding: 0 22px 20px;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.faq-answer p + p {
+  margin-top: 10px;
+}
+
+.faq-answer a {
+  color: var(--sunset);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-answer a:hover {
+  color: var(--sunset-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════
    5. CLOSING SECTION — WARM TWILIGHT TERRACE FINALE
    ═══════════════════════════════════════════════════════════════ */
 .closing-section {

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://shaharsolutions.com/shithead</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://shaharsolutions.com/shithead/assets/landing/og-landing.jpg</image:loc>
+      <image:title>שיטהד אונליין – חבורת מטיילים משחקים קלפים מול אגם אטיטלן בגואטמלה</image:title>
+      <image:caption>הערבים בהוסטל בגואטמלה עם חפיסת קלפים ושיטהד אונליין מהטיול הגדול</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://shaharsolutions.com/shithead/assets/landing/game-preview-desktop.jpg</image:loc>
+      <image:title>צילום מסך מתוך משחק שיטהד אונליין בדפדפן</image:title>
+      <image:caption>שולחן המשחק של שיטהד אונליין עם קופה, ערימה, קלפים גלויים ומוסתרים</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://shaharsolutions.com/shithead/assets/landing/memory-south-america.jpg</image:loc>
+      <image:title>ערב שיטהד בהוסטל בדרום אמריקה</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shaharsolutions.com/shithead/assets/landing/memory-thailand.jpg</image:loc>
+      <image:title>משחק קלפים שיטהד על חוף בתאילנד בשקיעה</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shaharsolutions.com/shithead/assets/landing/memory-guatemala.jpg</image:loc>
+      <image:title>מטיילים משחקים קלפים סביב שולחן בהוסטל בגואטמלה</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://shaharsolutions.com/shithead/play</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shaharsolutions.com/shithead/assets/landing/game-preview-desktop.jpg</image:loc>
+      <image:title>לובי ושולחן משחק שיטהד אונליין</image:title>
+    </image:image>
+  </url>
+</urlset>

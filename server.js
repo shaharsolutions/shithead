@@ -26,6 +26,11 @@ function setNoCache(res) {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 }
 
+function setHtmlCache(res) {
+  // Always revalidate HTML for freshness while keeping browser bfcache & conditional GET intact
+  res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+}
+
 const healthHandler = (req, res) => {
   res.json({
     ok: true,
@@ -75,35 +80,46 @@ function hasLegacyGameThemeQuery(query) {
 
 function createAppRouter() {
   const router = express.Router();
+  const canonicalBase = BASE_PATH || '/';
 
   router.get('/sw.js', (req, res) => {
     setNoCache(res);
     res.sendFile(path.join(PUBLIC_DIR, 'sw.js'));
   });
 
+  router.get('/sitemap.xml', (req, res) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.sendFile(path.join(PUBLIC_DIR, 'sitemap.xml'));
+  });
+
   router.get('/admin', (req, res) => {
     setNoCache(res);
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
   });
 
   router.get('/', (req, res) => {
-    setNoCache(res);
+    setHtmlCache(res);
     if (hasLegacyGameThemeQuery(req.query)) {
+      res.setHeader('X-Robots-Tag', 'noindex, follow');
       return res.sendFile(path.join(PUBLIC_DIR, 'play.html'));
     }
     res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
   });
 
   router.get(['/landing', '/welcome'], (req, res) => {
-    setNoCache(res);
-    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+    res.redirect(301, canonicalBase);
   });
 
   router.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     const normalized = req.path.replace(/\/+$/, '').toLowerCase() || '/';
     if (GAME_ROUTE_PATHS.has(normalized) || normalized.startsWith('/play/')) {
-      setNoCache(res);
+      setHtmlCache(res);
+      if (normalized !== '/play') {
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
+      }
       return res.sendFile(path.join(PUBLIC_DIR, 'play.html'));
     }
     return next();
@@ -112,17 +128,24 @@ function createAppRouter() {
   router.use(express.static(PUBLIC_DIR, {
     index: false,
     setHeaders: (res, filePath) => {
-      if (filePath.endsWith('.html') || filePath.endsWith('sw.js')) {
+      if (filePath.endsWith('sw.js')) {
         setNoCache(res);
+      } else if (filePath.endsWith('.html')) {
+        setHtmlCache(res);
+        if (filePath.endsWith('admin.html')) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
       } else if (filePath.includes(`${path.sep}assets${path.sep}landing${path.sep}`)) {
         res.setHeader('Cache-Control', 'public, max-age=604800');
       }
     }
   }));
 
-  router.get('*', (req, res) => {
-    setNoCache(res);
-    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  router.use((req, res) => {
+    res.status(404);
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send(`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>העמוד לא נמצא | שיטהד אונליין</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:#F6F1E7;color:#231D18;text-align:center;padding:24px}main{max-width:460px}h1{font-size:2rem;margin:0 0 12px}p{color:#5C4A3A;line-height:1.7;margin:0 0 24px}.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}a{padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700}.p{background:#C95B2B;color:#FFFBF6}.s{background:#EDE4D3;color:#231D18;border:1px solid rgba(99,81,66,.25)}</style></head><body><main><h1>העמוד שחיפשתם לא נמצא</h1><p>אפשר לחזור לדף הראשי של שיטהד אונליין או להיכנס ישר לשולחן המשחק.</p><div class="links"><a class="p" href="/shithead/play">כניסה למשחק</a><a class="s" href="/shithead">לדף הראשי</a></div></main></body></html>`);
   });
 
   return router;
