@@ -130,7 +130,7 @@ function createAppRouter() {
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('sw.js')) {
         setNoCache(res);
-      } else if (filePath.endsWith('.html')) {
+      } else if (filePath.endsWith('.html') || filePath.endsWith('.css')) {
         setHtmlCache(res);
         if (filePath.endsWith('admin.html')) {
           res.setHeader('X-Robots-Tag', 'noindex, nofollow');
