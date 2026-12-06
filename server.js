@@ -41,6 +41,38 @@ if (BASE_PATH) {
   app.get(`${BASE_PATH}/health`, healthHandler);
 }
 
+const GAME_ROUTE_PATHS = new Set([
+  '/play',
+  '/game',
+  '/lobby',
+  '/gt',
+  '/gt2',
+  '/guatemala',
+  '/guatemala2',
+  '/atitlan',
+  '/trip',
+  '/hostel',
+  '/2',
+  '/3',
+  '/v2',
+  '/v3',
+  '/bg2',
+  '/bg3'
+]);
+
+function hasLegacyGameThemeQuery(query) {
+  if (!query) return false;
+  return (
+    query.bg !== undefined ||
+    query.v !== undefined ||
+    query.gt !== undefined ||
+    query.gt2 !== undefined ||
+    query.guatemala !== undefined ||
+    query.trip !== undefined ||
+    query.atitlan !== undefined
+  );
+}
+
 function createAppRouter() {
   const router = express.Router();
 
@@ -54,11 +86,36 @@ function createAppRouter() {
     res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
   });
 
+  router.get('/', (req, res) => {
+    setNoCache(res);
+    if (hasLegacyGameThemeQuery(req.query)) {
+      return res.sendFile(path.join(PUBLIC_DIR, 'play.html'));
+    }
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  });
+
+  router.get(['/landing', '/welcome'], (req, res) => {
+    setNoCache(res);
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  });
+
+  router.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const normalized = req.path.replace(/\/+$/, '').toLowerCase() || '/';
+    if (GAME_ROUTE_PATHS.has(normalized) || normalized.startsWith('/play/')) {
+      setNoCache(res);
+      return res.sendFile(path.join(PUBLIC_DIR, 'play.html'));
+    }
+    return next();
+  });
+
   router.use(express.static(PUBLIC_DIR, {
     index: false,
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('.html') || filePath.endsWith('sw.js')) {
         setNoCache(res);
+      } else if (filePath.includes(`${path.sep}assets${path.sep}landing${path.sep}`)) {
+        res.setHeader('Cache-Control', 'public, max-age=604800');
       }
     }
   }));

@@ -2,7 +2,7 @@
   "name": "שיטהד אונליין",
   "short_name": "שיטהד",
   "description": "משחק קלפים אסטרטגי וטקטי בזמן אמת",
-  "start_url": "/shithead/",
+  "start_url": "/shithead/play",
   "scope": "/shithead/",
   "display": "standalone",
   "orientation": "any",

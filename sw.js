@@ -1,7 +1,9 @@
-const CACHE_NAME = 'shithead-cache-v13';
+const CACHE_NAME = 'shithead-cache-v14';
 const URLS_TO_CACHE = [
   '/shithead/',
   '/shithead/index.html',
+  '/shithead/play',
+  '/shithead/play.html',
   '/shithead/favicon.png',
   '/shithead/apple-touch-icon.png',
   '/shithead/lobby_hero.png',

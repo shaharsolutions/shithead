@@ -44,6 +44,22 @@
         }
       },
       {
+        "source": "/play",
+        "destination": "/play.html"
+      },
+      {
+        "source": "/play/**",
+        "destination": "/play.html"
+      },
+      {
+        "source": "/game",
+        "destination": "/play.html"
+      },
+      {
+        "source": "/lobby",
+        "destination": "/play.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

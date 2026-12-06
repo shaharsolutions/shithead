@@ -1,0 +1,4185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="משחק שיטהד אונליין בזמן אמת עם חברים או מול המחשב.">
+  <title>שיטהד אונליין</title>
+  <link rel="icon" type="image/png" href="/shithead/favicon.png">
+  <link rel="apple-touch-icon" href="/shithead/apple-touch-icon.png">
+  <link rel="manifest" href="/shithead/manifest.json">
+  <meta name="theme-color" content="#020617">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="שיטהד אונליין">
+  
+  <!-- Open Graph / Facebook / WhatsApp Rich Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.shaharsolutions.com/shithead">
+  <meta property="og:title" content="שיטהד אונליין – משחק קלפים בזמן אמת">
+  <meta property="og:description" content="משחק קלפים אסטרטגי וטקטי בזמן אמת מול חברים או מול המחשב. פותח ע״י שחר פתרונות דיגיטליים.">
+  <meta property="og:image" content="https://www.shaharsolutions.com/shithead/og-image-fb.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="he_IL">
+
+  <!-- Twitter Cards -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://www.shaharsolutions.com/shithead">
+  <meta property="twitter:title" content="שיטהד אונליין – משחק קלפים בזמן אמת">
+  <meta property="twitter:description" content="משחק קלפים אסטרטגי וטקטי בזמן אמת מול חברים או מול המחשב. פותח ע״י שחר פתרונות דיגיטליים.">
+  <meta property="twitter:image" content="https://www.shaharsolutions.com/shithead/og-image-fb.png">
+  <script>
+    if (window.location.protocol === 'file:') {
+      window.location.replace('http://localhost:3000/');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/^shithead(?:\/|$)/i, '').toLowerCase();
+      var hash = window.location.hash.replace(/^#+/, '').toLowerCase();
+      var params = new URLSearchParams(window.location.search);
+      var bgParam = (params.get('bg') || params.get('v') || '').toLowerCase();
+      if (
+        path === 'gt' || path === 'guatemala' || path === 'atitlan' || path === 'trip' || path === 'hostel' || path === '2' || path === 'v2' || path === 'bg2' ||
+        hash === 'gt' || hash === 'guatemala' || hash === '2' || hash === 'v2' ||
+        bgParam === '2' || bgParam === 'v2' || bgParam === 'gt' || bgParam === 'guatemala' || bgParam === 'atitlan' || bgParam === 'trip' ||
+        params.has('gt') || params.has('guatemala') || params.has('trip') || params.has('atitlan')
+      ) {
+        document.documentElement.classList.add('lobby-theme-gt');
+      } else if (
+        path === 'gt2' || path === 'guatemala2' || path === '3' || path === 'v3' || path === 'bg3' ||
+        hash === 'gt2' || hash === '3' || hash === 'v3' ||
+        bgParam === '3' || bgParam === 'v3' || bgParam === 'gt2' ||
+        params.has('gt2')
+      ) {
+        document.documentElement.classList.add('lobby-theme-gt-gen');
+      }
+    })();
+  </script>
+  <style>
+    *, ::before, ::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      font-family: 'Inter', system-ui, sans-serif;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+    .card, [data-hand], [data-table-slot], button {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lobby-shell {
+      min-height: clamp(640px, calc(100vh - 112px), 860px);
+      border-radius: 28px;
+      background:
+        linear-gradient(90deg, rgba(3, 7, 18, 0.96) 0%, rgba(9, 14, 28, 0.8) 42%, rgba(9, 14, 28, 0.34) 100%),
+        linear-gradient(180deg, rgba(3, 7, 18, 0.14) 0%, rgba(3, 7, 18, 0.76) 100%),
+        url('/shithead/lobby_hero.png') center / cover no-repeat,
+        #050914;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    html.lobby-theme-gt .lobby-shell,
+    html.lobby-theme-gt-gen .lobby-shell {
+      --lobby-bg-image: url('/shithead/lobby_guatemala.jpg');
+      background:
+        linear-gradient(180deg, rgba(3, 7, 18, 0.12) 0%, rgba(3, 7, 18, 0.28) 52%, rgba(3, 7, 18, 0.84) 100%),
+        linear-gradient(90deg, rgba(3, 7, 18, 0.45) 0%, rgba(9, 14, 28, 0.18) 55%, rgba(9, 14, 28, 0.35) 100%),
+        var(--lobby-bg-image) center / cover no-repeat,
+        #050914;
+    }
+
+    html.lobby-theme-gt-gen .lobby-shell {
+      --lobby-bg-image: url('/shithead/lobby_guatemala_gen.jpg');
+    }
+
+    .lobby-panel {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78), rgba(2, 6, 23, 0.7));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 22px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    .lobby-field {
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .lobby-field:focus {
+      border-color: rgba(34, 211, 238, 0.75);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+    }
+
+    .lobby-shell,
+    .lobby-panel {
+      max-width: 100%;
+    }
+
+    .lobby-shell {
+      direction: ltr;
+    }
+
+    .lobby-shell > * {
+      direction: rtl;
+    }
+
+    .lobby-panel,
+    .lobby-panel * {
+      min-width: 0;
+    }
+
+    .lobby-name-bar {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.75), rgba(2, 6, 23, 0.65));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    #open-rooms-list {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(99, 102, 241, 0.4) transparent;
+    }
+
+    #open-rooms-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    #open-rooms-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #open-rooms-list::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.4);
+      border-radius: 9999px;
+    }
+
+    @media (max-width: 900px) {
+      .lobby-shell {
+        min-height: auto;
+        background:
+          linear-gradient(180deg, rgba(3, 7, 18, 0.48) 0%, rgba(3, 7, 18, 0.9) 34%, rgba(3, 7, 18, 0.98) 100%),
+          url('/shithead/lobby_hero.png') center top / min(92vw, 480px) auto no-repeat,
+          #050914;
+      }
+
+      html.lobby-theme-gt .lobby-shell,
+      html.lobby-theme-gt-gen .lobby-shell {
+        background:
+          linear-gradient(180deg, rgba(3, 7, 18, 0.18) 0%, rgba(3, 7, 18, 0.52) 45%, rgba(3, 7, 18, 0.88) 100%),
+          var(--lobby-bg-image) center / cover no-repeat,
+          #050914;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .lobby-shell {
+        border-radius: 22px;
+      }
+
+      .lobby-panel {
+        padding: 16px !important;
+        border-radius: 22px !important;
+      }
+
+      .lobby-panel h2,
+      .lobby-panel h3 {
+        font-size: 18px;
+        line-height: 1.2;
+      }
+
+      .lobby-panel label {
+        font-size: 11px;
+      }
+
+      .lobby-field,
+      #create-btn,
+      #join-btn,
+      #room-code {
+        border-radius: 14px !important;
+      }
+
+      #player-name,
+      #game-mode,
+      #player-count,
+      #room-code {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+      }
+
+      #create-btn,
+      #join-btn {
+        padding-top: 11px !important;
+        padding-bottom: 11px !important;
+      }
+
+      #open-rooms-list {
+        max-height: 240px !important;
+      }
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      width: 68px; height: 96px; border-radius: 12px;
+      position: relative; flex-shrink: 0;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .card-back {
+      background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #312e81 100%);
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.15), 0 6px 14px rgba(0,0,0,0.4);
+    }
+    .card-back-pat {
+      width: calc(100% - 10px); height: calc(100% - 10px);
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background:
+        radial-gradient(circle, rgba(212, 175, 55, 0.15) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(212,175,55,0.06) 4px, rgba(212,175,55,0.06) 8px),
+        repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(212,175,55,0.06) 4px, rgba(212,175,55,0.06) 8px);
+      background-size: 8px 8px, 100% 100%, 100% 100%;
+      position: relative;
+    }
+    .card-back::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 45%, rgba(255, 255, 255, 0.12) 50%, transparent 55%);
+      background-size: 250% 250%;
+      animation: metallicSheen 6s infinite linear;
+    }
+    @keyframes metallicSheen {
+      0% { background-position: 200% 0; }
+      100% { background-position: -120% 0; }
+    }
+    .card-face {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15), inset 0 -2px 5px rgba(0, 0, 0, 0.05);
+    }
+    .card-3 {
+      background: rgba(255, 255, 255, 0.4) !important;
+      backdrop-filter: blur(3px) !important;
+      -webkit-backdrop-filter: blur(3px) !important;
+      border: 1.5px solid rgba(6, 182, 212, 0.45) !important;
+      box-shadow: inset 0 0 8px rgba(6, 182, 212, 0.12), 0 6px 12px rgba(0, 0, 0, 0.2) !important;
+    }
+    .card-red { color: #ef4444; }
+    .card-black { color: #1e293b; }
+    .c-tl { position: absolute; top: 4px; left: 6px; font-size: 11px; font-weight: 800; line-height: 1.1; text-align: center; }
+    .c-mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; opacity: 0.85; }
+    .c-br { position: absolute; bottom: 4px; right: 6px; font-size: 11px; font-weight: 800; line-height: 1.1; text-align: center; transform: rotate(180deg); }
+    .card-empty { border: 2px dashed rgba(148,163,184,0.15); background: rgba(15,23,42,0.4); }
+    .card-empty-active {
+      border: 2px dashed rgba(34, 211, 238, 0.4) !important;
+      box-shadow: inset 0 0 10px rgba(34, 211, 238, 0.1) !important;
+      animation: emptyPulse 2s infinite ease-in-out;
+      cursor: pointer;
+    }
+    @keyframes emptyPulse {
+      0%, 100% { border-color: rgba(34, 211, 238, 0.25); box-shadow: inset 0 0 8px rgba(34, 211, 238, 0.05); }
+      50% { border-color: rgba(34, 211, 238, 0.6); box-shadow: inset 0 0 16px rgba(34, 211, 238, 0.25); }
+    }
+
+    /* ===== CARD STATES ===== */
+    .card-play { cursor: pointer; }
+    .card-play {
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.35);
+      border-color: rgba(34, 211, 238, 0.5) !important;
+      animation: cardPulse 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 6px rgba(34, 211, 238, 0.3); border-color: rgba(34, 211, 238, 0.4) !important; }
+      100% { box-shadow: 0 0 16px rgba(212, 175, 55, 0.6); border-color: rgba(212, 175, 55, 0.5) !important; }
+    }
+    .card-play:hover {
+      transform: translateY(-12px) scale(1.05);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(34, 211, 238, 0.6) !important;
+      z-index: 20;
+    }
+    .card-sel {
+      transform: translateY(-16px) scale(1.03) !important;
+      border-color: #22d3ee !important;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.75), 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+      z-index: 30 !important;
+    }
+
+    /* ===== TABLE SLOT ===== */
+    .tslot { position: relative; width: 68px; min-height: 96px; }
+
+    /* ===== PILE STACKS ===== */
+    .pile-stack { position: relative; width: 68px; height: 96px; }
+    .pile-layer {
+      position: absolute;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+
+    /* ===== ZONES ===== */
+    .game-zone {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px; padding: 18px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255,255,255,0.05);
+    }
+    .game-zone::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: rgba(10, 15, 30, 0.45);
+      backdrop-filter: blur(35px) saturate(180%);
+      -webkit-backdrop-filter: blur(35px) saturate(180%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .zone-glow {
+      border-color: rgba(34, 211, 238, 0.4);
+      box-shadow: 0 0 35px rgba(34, 211, 238, 0.15), inset 0 0 20px rgba(34, 211, 238, 0.04);
+    }
+    .zone-glow-rose {
+      border-color: rgba(251, 113, 133, 0.4);
+      box-shadow: 0 0 35px rgba(251, 113, 133, 0.12);
+    }
+    .voice-speaking-glow {
+      border-color: rgba(52, 211, 153, 0.85) !important;
+      box-shadow: 0 0 25px rgba(52, 211, 153, 0.4), inset 0 0 12px rgba(52, 211, 153, 0.15) !important;
+    }
+    @keyframes voiceWave {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+    .voice-bar-anim {
+      display: inline-block;
+      width: 2.5px;
+      height: 9px;
+      background: #34d399;
+      border-radius: 9999px;
+      animation: voiceWave 0.75s ease-in-out infinite;
+    }
+    .voice-bar-anim:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    .voice-bar-anim:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    /* ===== ROUND TABLE ===== */
+    .table-arena {
+      position: relative;
+      min-height: 880px;
+      border-radius: 9999px;
+      overflow: visible;
+    }
+    .table-arena::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at center, rgba(16, 185, 129, 0.3) 0%, rgba(4, 120, 87, 0.25) 45%, rgba(6, 78, 59, 0.8) 80%, rgba(2, 44, 34, 0.95) 100%),
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+        linear-gradient(135deg, #064e3b, #022c22);
+      border: 14px solid #1e293b;
+      box-shadow:
+        inset 0 0 80px rgba(0,0,0,0.7),
+        0 0 0 3px #d4af37,
+        0 20px 60px rgba(0,0,0,0.5);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .table-arena::after {
+      content: "";
+      position: absolute;
+      inset: 6%;
+      border-radius: 9999px;
+      border: 2px dashed rgba(212, 175, 55, 0.2);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .table-seat {
+      position: absolute;
+      width: min(330px, 34vw);
+      max-width: 330px;
+      min-width: 230px;
+      padding: 12px;
+      border-radius: 18px;
+      z-index: 2;
+    }
+    .table-center {
+      position: absolute;
+      top: 43%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(360px, 52vw);
+      z-index: 3;
+    }
+    .seat-self {
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      width: min(560px, 72vw);
+      max-width: 560px;
+      z-index: 4;
+    }
+    .seat-top {
+      left: 50%;
+      top: 28px;
+      transform: translateX(-50%);
+    }
+    .seat-upper-left {
+      left: 20%;
+      top: 60px;
+      transform: translateX(-50%);
+    }
+    .seat-upper-right {
+      right: 20%;
+      top: 60px;
+      transform: translateX(50%);
+    }
+    .seat-left {
+      left: 18px;
+      top: 42%;
+      transform: translateY(-50%);
+    }
+    .seat-right {
+      right: 18px;
+      top: 42%;
+      transform: translateY(-50%);
+    }
+
+    /* ===== TOASTS ===== */
+    .toast {
+      padding: 10px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      backdrop-filter: blur(10px); max-width: 340px; pointer-events: none;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+      animation: toastIn 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .toast-info { background: rgba(14,165,233,0.95); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+    .toast-burn { background: rgba(220,38,38,0.95); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+    .toast-special { background: rgba(124,58,237,0.95); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+    .toast-warning { background: rgba(217,119,6,0.95); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+    .toast-out { animation: toastOut 0.3s ease-in forwards; }
+    @keyframes toastIn { from { transform: translateX(80px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes toastOut { to { transform: translateX(80px); opacity: 0; } }
+
+    /* ===== BUTTON GLOW ===== */
+    .btn-glow { animation: bPulse 1.4s ease-in-out infinite; }
+    @keyframes bPulse { 0%,100% { box-shadow: 0 0 8px rgba(245,158,11,0.3); } 50% { box-shadow: 0 0 22px rgba(245,158,11,0.65); } }
+    .btn-cyan-glow { animation: cyanPulse 1.4s ease-in-out infinite; }
+    @keyframes cyanPulse { 0%,100% { box-shadow: 0 0 8px rgba(34,211,238,0.3); } 50% { box-shadow: 0 0 24px rgba(34,211,238,0.75); } }
+
+    /* ===== TURN BADGE ===== */
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; animation: dotP 1.2s ease-in-out infinite; }
+    @keyframes dotP { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.3; transform:scale(0.65); } }
+
+    /* ===== SEVEN WARNING ===== */
+    .seven-warn {
+      background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.25);
+      color: #fbbf24; padding: 6px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+      animation: wPulse 2s ease-in-out infinite;
+    }
+    @keyframes wPulse { 0%,100% { opacity:1; } 50% { opacity:0.65; } }
+
+    /* ===== WIN MODAL & CONFETTI ===== */
+    .win-overlay { background: rgba(3, 7, 18, 0.85); backdrop-filter: blur(15px); }
+    .win-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(9,12,28,0.98));
+      border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 28px; padding: 36px;
+      animation: winIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 25px 60px -12px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+      position: relative; overflow: hidden;
+    }
+    @keyframes winIn { from { transform: scale(0.8) translateY(50px); opacity:0; } to { transform: scale(1) translateY(0); opacity:1; } }
+    
+    /* CSS Confetti Particles */
+    .confetti-container { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .confetti-p {
+      position: absolute; width: 8px; height: 8px; border-radius: 2px;
+      opacity: 0.85; animation: confettiDrop var(--d) linear infinite;
+      top: -10px; left: var(--x); background-color: var(--c);
+    }
+    .confetti-p.poop {
+      width: auto !important; height: auto !important; background-color: transparent !important;
+      user-select: none;
+    }
+    @keyframes confettiDrop {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+    }
+
+    /* ===== FLOATING BACKGROUND CARDS ===== */
+    .float-card-1 {
+      animation: float1 8s ease-in-out infinite alternate;
+    }
+    .float-card-2 {
+      animation: float2 9s ease-in-out infinite alternate;
+    }
+    @keyframes float1 {
+      0% { transform: translateY(0) rotate(-15deg) scale(1.2); }
+      100% { transform: translateY(-15px) rotate(-10deg) scale(1.2); }
+    }
+    @keyframes float2 {
+      0% { transform: translateY(0) rotate(12deg) scale(1.2); }
+      100% { transform: translateY(-15px) rotate(16deg) scale(1.2); }
+    }
+
+    /* ===== HAND FAN ===== */
+    .hand-fan > * { margin-inline-end: -28px; }
+    .hand-fan > *:last-child { margin-inline-end: 0; }
+
+    /* ===== HUMAN HAND SCROLLABLE ===== */
+    #human-hand {
+      display: block !important;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      min-height: 148px;
+      height: 148px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.2) transparent;
+    }
+    .hand-inner {
+      display: inline-flex;
+      min-width: 100%;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 148px;
+      height: 148px;
+      padding-top: 40px;
+      padding-bottom: 8px;
+      padding-left: 24px;
+      padding-right: 24px;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+    #human-hand::-webkit-scrollbar {
+      height: 4px;
+    }
+    #human-hand::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #human-hand::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 99px;
+    }
+    #human-hand::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.45);
+    }
+    #human-hand > * {
+      flex: 0 0 auto !important;
+      margin: 0 !important;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #human-hand > *:hover {
+      z-index: 50 !important;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .card { width: 54px; height: 76px; border-radius: 8px; }
+      .c-tl, .c-br { font-size: 9px; left: 4px; top: 3px; }
+      .c-mid { font-size: 20px; }
+      .tslot { width: 54px; min-height: 76px; }
+      .pile-stack { width: 54px; height: 76px; }
+      .hand-fan > * { margin-inline-end: -22px; }
+       #human-hand {
+         min-height: 124px;
+         height: 124px;
+       }
+       .hand-inner {
+         min-height: 124px;
+         height: 124px;
+         padding-top: 40px;
+         padding-bottom: 6px;
+         padding-left: 20px;
+         padding-right: 20px;
+         gap: 6px;
+       }
+      .table-arena { min-height: 650px; border-radius: 32px; overflow: visible; }
+      .table-seat { width: 44vw; min-width: 148px; padding: 8px; border-radius: 14px; }
+      .table-center { width: 210px; top: 38% !important; }
+      #center-zone #game-msg {
+        margin-top: 5px !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        max-width: 220px !important;
+      }
+      #center-zone #seven-warn {
+        margin-top: 4px !important;
+      }
+      .seat-self { width: calc(100% - 20px); bottom: 8px; }
+      .seat-top { top: 8px; }
+      .seat-upper-left { left: 6px !important; top: 8px !important; transform: none !important; }
+      .seat-upper-right { right: 6px !important; top: 8px !important; transform: none !important; }
+      .seat-left { left: 4px; top: 38%; transform: none; }
+      .seat-right { right: 4px; top: 38%; transform: none; }
+
+      /* Opponent Seat Scaling on Mobile to prevent overlapping */
+      #opponents-wrap .card {
+        width: 34px !important;
+        height: 48px !important;
+        border-radius: 5px !important;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+      }
+      #opponents-wrap .tslot {
+        width: 34px !important;
+        min-height: 48px !important;
+      }
+      #opponents-wrap .hand-fan > * {
+        margin-inline-end: -18px !important;
+      }
+      #opponents-wrap .hand-fan {
+        min-height: 48px !important;
+        margin-bottom: 4px !important;
+      }
+      #opponents-wrap .table-seat {
+        width: 44vw !important;
+        min-width: 120px !important;
+        max-width: 128px !important;
+        padding: 5px !important;
+        border-radius: 10px !important;
+        box-sizing: border-box !important;
+      }
+      #opponents-wrap .table-seat .text-sm {
+        font-size: 9px !important;
+      }
+      #opponents-wrap .table-seat .mb-2 {
+        margin-bottom: 4px !important;
+      }
+      #opponents-wrap .table-seat .gap-4 {
+        gap: 4px !important;
+      }
+      #opponents-wrap .table-seat span.inline-flex {
+        padding: 1px 4px !important;
+        font-size: 8px !important;
+        border-radius: 4px !important;
+        gap: 2px !important;
+      }
+      #opponents-wrap .table-seat .badge-dot {
+        width: 4px !important;
+        height: 4px !important;
+      }
+      #opponents-wrap .c-tl, #opponents-wrap .c-br {
+        font-size: 7px !important;
+        left: 2px !important;
+        top: 1px !important;
+        line-height: 1 !important;
+      }
+      #opponents-wrap .c-mid {
+        font-size: 11px !important;
+      }
+    }
+
+    /* ===== SKIP ANNIHILATION ANIMATION ===== */
+    .skip-overlay-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .skip-ring {
+      position: absolute;
+      border: 4px solid #f43f5e;
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.6), inset 0 0 20px rgba(244, 63, 94, 0.6);
+      animation: skipRingWave 0.9s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    }
+    
+    .skip-icon-wrap {
+      background: rgba(244, 63, 94, 0.15);
+      border: 2px solid rgba(244, 63, 94, 0.4);
+      backdrop-filter: blur(8px);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 15px rgba(244, 63, 94, 0.3);
+      opacity: 0;
+      transform: scale(0.5) rotate(-45deg);
+      animation: skipIconPop 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    
+    .skip-icon-svg {
+      width: 36px;
+      height: 36px;
+      stroke: #f43f5e;
+      stroke-width: 2.5;
+      fill: none;
+      filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.5));
+    }
+    
+    @keyframes skipRingWave {
+      0% {
+        transform: scale(0.3);
+        opacity: 0.8;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.4);
+        opacity: 0;
+      }
+    }
+    
+    @keyframes skipIconPop {
+      0% {
+        transform: scale(0.4) rotate(-90deg);
+        opacity: 0;
+      }
+      20% {
+        transform: scale(1.1) rotate(10deg);
+        opacity: 1;
+      }
+      35% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      75% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.7) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===== TUTORIAL GUIDE HIGHLIGHT ===== */
+    .tutorial-highlight {
+      position: relative;
+      z-index: 40 !important;
+      animation: tutorialPulse 1.4s infinite alternate;
+      border-radius: 12px;
+    }
+    @keyframes tutorialPulse {
+      0% {
+        outline: 3px solid rgba(99, 102, 241, 0.4);
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.3), inset 0 0 8px rgba(99, 102, 241, 0.1);
+      }
+      100% {
+        outline: 3px solid rgba(99, 102, 241, 1);
+        box-shadow: 0 0 25px rgba(99, 102, 241, 0.7), inset 0 0 16px rgba(99, 102, 241, 0.3);
+      }
+    }
+
+    /* ===== MINI CARDS FOR COACH TIP ===== */
+    .coach-cards-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .coach-cards-row .card {
+      width: 48px !important;
+      height: 68px !important;
+      border-radius: 6px !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2) !important;
+      position: relative !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    .coach-cards-row .c-tl {
+      font-size: 8px !important;
+      top: 2px !important;
+      left: 3px !important;
+      line-height: 1.0 !important;
+    }
+    .coach-cards-row .c-mid {
+      font-size: 16px !important;
+      opacity: 0.8 !important;
+    }
+    .coach-cards-row .c-br {
+      font-size: 8px !important;
+      bottom: 2px !important;
+      right: 3px !important;
+      line-height: 1.0 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white overflow-x-hidden">
+
+  <!-- Sound Toggle & Install App Button -->
+  <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-50 flex items-center gap-2">
+    <button id="mute-btn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white flex items-center justify-center backdrop-blur-xl shadow-lg transition-all duration-200 hover:scale-105 active:scale-95" title="השתק / הפעל צלילים">
+      <svg id="sound-icon-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+      </svg>
+      <svg id="sound-icon-off" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+      </svg>
+    </button>
+    <button id="install-app-btn" class="h-9 px-2.5 sm:h-10 sm:px-3.5 rounded-xl bg-slate-900/80 border border-emerald-500/40 text-emerald-300 hover:text-white hover:bg-emerald-600/30 flex items-center gap-1.5 backdrop-blur-xl shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer font-bold text-xs" title="התקן את המשחק במכשיר">
+      <span class="text-sm sm:text-base">📲</span>
+      <span class="hidden sm:inline">התקן משחק</span>
+    </button>
+  </div>
+
+  <!-- Floating Rules Button (Room / In-Game) -->
+  <button id="in-game-rules-btn" class="hidden fixed top-4 right-4 w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-700/80 text-slate-200 hover:text-white flex items-center justify-center backdrop-blur-xl shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 z-40 hover:bg-slate-800 hover:border-indigo-500/50 cursor-pointer group" title="חוקי המשחק">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5.5 w-5.5 text-indigo-400 group-hover:text-indigo-300 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+  </button>
+
+  <!-- Toasts container -->
+  <div id="toasts" class="fixed top-16 right-4 z-50 flex flex-col gap-2 items-end"></div>
+
+  <!-- Tutorial Guide Box -->
+  <div id="tutorial-guide" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-[380px] z-50 bg-slate-900/95 border-2 border-indigo-500 rounded-2xl p-5 shadow-2xl backdrop-blur-xl transition-all duration-300 text-right" dir="rtl">
+    <div class="flex items-start justify-between gap-3 mb-2.5">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🎓</span>
+        <h3 class="text-sm font-black text-indigo-400">מדריך למידה (Tutorial)</h3>
+      </div>
+      <button id="close-tutorial-btn" class="w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200" title="הסתר מדריך">✕</button>
+    </div>
+    <div id="tutorial-content" class="text-xs text-slate-200 leading-relaxed font-medium">
+      <!-- Dynamic content -->
+    </div>
+    <!-- Tutorial Coach Tip Container -->
+    <div id="tutorial-coach-tip" class="hidden mt-3 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl flex flex-col gap-1 text-[11px] text-amber-300 font-semibold">
+      <!-- Dynamic coach tip -->
+    </div>
+    <div class="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3">
+      <span id="tutorial-step-indicator" class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">שלב 1 מתוך 6</span>
+      <button id="tutorial-next-btn" class="px-4 py-1.5 rounded-lg font-bold text-[11px] bg-indigo-600 hover:bg-indigo-500 text-white shadow-md transition duration-200">הבנתי, המשך ➔</button>
+    </div>
+  </div>
+
+  <!-- Tutorial Minimize Toggle -->
+  <button id="tutorial-toggle-btn" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 border border-indigo-400 flex items-center gap-2" dir="rtl">
+    <span>🎓 הצג מדריך</span>
+  </button>
+
+  <!-- Win / Game Over Modal -->
+  <div id="win-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center win-overlay">
+    <div class="win-card text-center max-w-md mx-4">
+      <div id="win-badge" class="text-6xl mb-4 select-none">👑</div>
+      <h2 id="win-title" class="text-4xl font-black mb-2 tracking-tight"></h2>
+      <p id="win-sub" class="text-slate-400 mb-6 text-sm"></p>
+      <div class="flex gap-3 justify-center">
+        <button id="rematch-btn" class="px-8 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-white shadow-lg transition-all duration-200 hover:scale-105">משחק נוסף</button>
+        <button id="win-lobby-btn" class="px-6 py-3 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all duration-200">לובי</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 transition-all duration-300">
+    <div class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative max-h-[85vh] flex flex-col gap-4 overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button id="close-rules-btn" class="absolute top-4 left-4 w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="text-center pt-2">
+        <h2 class="text-xl font-bold text-white tracking-tight">חוקי המשחק בקיצור 🃏</h2>
+        <p class="text-xs text-slate-400 mt-1">מדריך ויזואלי מהיר למשחק שיטהד אונליין</p>
+      </div>
+
+      <div class="flex-1 overflow-y-auto text-right space-y-6 px-1" dir="rtl">
+        <!-- Game Phases (3 steps) -->
+        <div>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-end gap-1.5">
+            שלבי המשחק
+            <span class="w-1 h-1 rounded-full bg-indigo-500"></span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            
+            <!-- Step 1 -->
+            <div class="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-md">שלב 1</span>
+                <span class="text-lg">🃏</span>
+              </div>
+              <h4 class="text-xs font-bold text-white">החלפה ובחירה</h4>
+              <p class="text-[11px] text-slate-400 leading-normal">המשחק מתחיל עם 3 קלפים מוסתרים על השולחן ו-6 ביד. עליך לבחור 3 קלפים מהיד ולהניחם גלויים מעל המוסתרים.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">שלב 2</span>
+                <span class="text-lg">⚔️</span>
+              </div>
+              <h4 class="text-xs font-bold text-white">מהלכים חוקיים</h4>
+              <p class="text-[11px] text-slate-400 leading-normal">משחקים מהיד ולאחר מכן מהקלפים הגלויים על השולחן. מניחים קלף שווה או גבוה. אין מהלך חוקי? לוקחים את הערימה.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-md">שלב 3</span>
+                <span class="text-lg">🧠</span>
+              </div>
+              <h4 class="text-xs font-bold text-white">משחק עיוור</h4>
+              <p class="text-[11px] text-slate-400 leading-normal">היד והגלויים התרוקנו? משחקים את קלפי השולחן המוסתרים אחד-אחד באופן עיוור. לא חוקי? לקחת את הערימה!</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Special Card Powers (Visual grid of Mini cards) -->
+        <div>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-end gap-1.5">
+            קלפי הכוח המיוחדים
+            <span class="w-1 h-1 rounded-full bg-indigo-500"></span>
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            
+            <!-- Power 2 -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center">
+              <div class="w-7 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-black text-sm">2</div>
+              <span class="text-xs font-bold text-slate-200">אתחול</span>
+              <p class="text-[10px] text-slate-500 leading-tight">ניתן לשחק על כל קלף. מאתחל את הערימה ל-2.</p>
+            </div>
+
+            <!-- Power 3 -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center">
+              <div class="w-7 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-black text-sm">3</div>
+              <span class="text-xs font-bold text-slate-200">שקוף</span>
+              <p class="text-[10px] text-slate-500 leading-tight">קלף שקוף שמחקה את דירוג הקלף שמתחתיו.</p>
+            </div>
+
+            <!-- Power 4 -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center">
+              <div class="w-7 h-9 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center font-black text-sm">4</div>
+              <span class="text-xs font-bold text-slate-200">התפרצות</span>
+              <p class="text-[10px] text-slate-500 leading-tight">כשהערימה ריקה, שחק 4 וגנוב את התור מחוץ לתורך!</p>
+            </div>
+
+            <!-- Power 7 -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center">
+              <div class="w-7 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-black text-sm">7</div>
+              <span class="text-xs font-bold text-slate-200">מתחת</span>
+              <p class="text-[10px] text-slate-500 leading-tight">הפוך חוקים! הקלף הבא חייב להיות בדיוק 7 ומטה.</p>
+            </div>
+
+            <!-- Power 8 -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center">
+              <div class="w-7 h-9 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center font-black text-sm">8</div>
+              <span class="text-xs font-bold text-slate-200">עצור/דילוג</span>
+              <p class="text-[10px] text-slate-500 leading-tight">מדלג על תור השחקן הבא. צמד 8 מדלג על שניים.</p>
+            </div>
+
+            <!-- Power 10 -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center">
+              <div class="w-7 h-9 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-400 flex items-center justify-center font-black text-sm">10</div>
+              <span class="text-xs font-bold text-slate-200">שריפה</span>
+              <p class="text-[10px] text-slate-500 leading-tight">שורף ומעלים את הערימה מהמשחק ומקבל תור נוסף.</p>
+            </div>
+
+            <!-- Power 4-of-a-kind -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center">
+              <div class="w-7 h-9 rounded-lg bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 flex items-center justify-center font-black text-xs">x4</div>
+              <span class="text-xs font-bold text-slate-200">שריפה אוט'</span>
+              <p class="text-[10px] text-slate-500 leading-tight">הנחת 4 קלפים זהים ברצף שורפת ערימה ומקנה תור נוסף.</p>
+            </div>
+
+            <!-- Goal info -->
+            <div class="p-2.5 bg-slate-950/40 border border-slate-800/60 rounded-xl flex flex-col gap-1.5 items-center text-center justify-center">
+              <span class="text-lg">👑</span>
+              <span class="text-xs font-bold text-slate-200">המטרה</span>
+              <p class="text-[10px] text-slate-500 leading-tight">להיפטר מכל הקלפים ראשון. האחרון שנשאר מפסיד!</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 text-center border-t border-slate-800/80">
+        <button id="rules-understand-btn" class="px-8 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-md transition duration-200">הבנתי, בוא נשחק! 🃏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Instructions Modal -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 transition-all duration-300">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative flex flex-col gap-4 text-right" dir="rtl">
+      
+      <!-- Close Button -->
+      <button id="close-install-btn" class="absolute top-4 left-4 w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="text-center pt-2">
+        <div class="w-14 h-14 mx-auto mb-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl shadow-lg">📲</div>
+        <h2 class="text-xl font-black text-white tracking-tight">התקנת שיטהד אונליין</h2>
+        <p class="text-xs text-slate-400 mt-1">הוסף את המשחק למסך הבית לגישה מהירה כמו אפליקציה רגילה!</p>
+      </div>
+
+      <!-- iOS Steps -->
+      <div id="install-ios-steps" class="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800 text-xs">
+        <h3 class="font-bold text-emerald-400 text-xs flex items-center gap-1.5">
+          <span>📱 הוראות התקנה ב-iPhone / iPad:</span>
+        </h3>
+        <ol class="space-y-2 text-slate-300 list-decimal list-inside leading-relaxed font-medium">
+          <li>לחץ על כפתור <strong class="text-white">השיתוף ⎋ (Share)</strong> בתחתית הדפדפן.</li>
+          <li>גלול מעט מטה ובחר ב-<strong class="text-emerald-300">"הוסף למסך הבית" ➕ (Add to Home Screen)</strong>.</li>
+          <li>לחץ על <strong class="text-white">"הוסף" (Add)</strong> בפינה העליונה!</li>
+        </ol>
+      </div>
+
+      <!-- General Steps -->
+      <div id="install-general-steps" class="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800 text-xs">
+        <h3 class="font-bold text-cyan-400 text-xs flex items-center gap-1.5">
+          <span>💻 / 🤖 הוראות התקנה ב-Android / מחשב:</span>
+        </h3>
+        <ol class="space-y-2 text-slate-300 list-decimal list-inside leading-relaxed font-medium">
+          <li>לחץ על <strong class="text-white">תפריט הדפדפן ⁝ (3 נקודות)</strong> בפינת המסך.</li>
+          <li>בחר באפשרות <strong class="text-cyan-300">"התקן אפליקציה" (Install app)</strong> או <strong class="text-cyan-300">"הוסף למסך הבית"</strong>.</li>
+          <li>אשר את ההתקנה בחלון שייפתח.</li>
+        </ol>
+      </div>
+
+      <div class="pt-2 text-center border-t border-slate-800/80">
+        <button id="install-modal-close-btn" class="w-full py-2.5 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-md transition duration-200">הבנתי, תודה! 👍</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Password Prompt Modal -->
+  <div id="password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 transition-opacity duration-200">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative flex flex-col gap-4 text-right" dir="rtl">
+      <button id="close-password-modal-btn" type="button" class="absolute top-4 left-4 w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center hover:scale-105 active:scale-[0.96] transition-transform duration-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="text-center pt-1">
+        <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-2xl shadow-lg">🔒</div>
+        <h2 class="text-lg font-black text-white tracking-tight">חדר מוגן בסיסמה</h2>
+        <p id="password-modal-subtitle" class="text-xs text-slate-400 mt-1">הזן את סיסמת החדר כדי להצטרף למשחק</p>
+      </div>
+
+      <form id="password-modal-form" class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label for="join-room-password" class="text-xs font-semibold text-slate-300">סיסמת החדר</label>
+          <input type="password" id="join-room-password" placeholder="הזן סיסמה..." maxlength="20" autocomplete="off" class="lobby-field w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none text-sm font-semibold">
+        </div>
+        <div id="password-modal-error" class="hidden text-xs text-rose-400 font-bold text-center bg-rose-500/10 border border-rose-500/20 rounded-xl py-2 px-3">
+          סיסמת החדר שגויה, נסה שוב.
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="submit" id="submit-password-btn" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg transition-transform duration-200 active:scale-[0.96]">הצטרף לחדר 🔑</button>
+          <button type="button" id="cancel-password-btn" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-transform duration-200 active:scale-[0.96]">ביטול</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 py-2 sm:py-3 flex flex-col min-h-screen gap-2 sm:gap-3">
+    
+    <!-- Title / Logo Header -->
+    <header class="text-center pt-12 sm:pt-2 pb-0 sm:pb-1">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center justify-center gap-2">
+        <img src="/shithead/favicon.png" alt="שיטהד לוגו" class="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_8px_rgba(212,175,55,0.25)] select-none">
+        <span>שיטהד אונליין</span>
+      </h1>
+      <p class="text-xs text-slate-400 mt-1">משחק קלפים טקטי בזמן אמת</p>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+      LOBBY VIEW
+    ═══════════════════════════════════════════ -->
+    <div id="lobby-view" class="flex-1 flex items-center justify-center my-3 sm:my-7 relative overflow-visible">
+      
+      <!-- Floating Background Cards (silhouettes for depth) -->
+      <div class="absolute -top-10 -left-10 w-24 h-36 card card-back float-card-1 opacity-20 pointer-events-none hidden lg:flex items-center justify-center">
+        <div class="card-back-pat"></div>
+      </div>
+      <div class="absolute -bottom-12 -right-12 w-24 h-36 card card-back float-card-2 opacity-25 pointer-events-none hidden lg:flex items-center justify-center">
+        <div class="card-back-pat"></div>
+      </div>
+
+      <!-- Main Lobby Surface -->
+      <div class="lobby-shell w-full max-w-6xl border border-white/10 overflow-hidden relative transition-all duration-300">
+        
+        <!-- Rules Button -->
+        <button id="rules-btn" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-slate-950/70 border border-white/10 text-slate-300 flex items-center justify-center hover:bg-slate-800 hover:text-white transition duration-200 z-30 shadow-lg cursor-pointer" title="חוקי המשחק">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+
+        <div class="relative z-20 flex flex-col gap-4 sm:gap-5 min-h-[inherit] p-3.5 sm:p-6 lg:p-8 pt-10 sm:pt-12" dir="rtl">
+          
+          <!-- Lobby Top Bar: Player Profile Bar -->
+          <div class="lobby-name-bar p-3.5 sm:p-4 rounded-2xl bg-slate-950/65 border border-white/10 backdrop-blur-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/30 flex items-center justify-center text-xl select-none shrink-0 shadow-inner">
+                👤
+              </div>
+              <div class="text-right">
+                <div class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                  <span>השם שלך למשחק</span>
+                  <span class="text-[10px] text-cyan-300 font-semibold bg-cyan-950/70 px-2 py-0.5 rounded-full border border-cyan-500/25">נשמר אוטומטית</span>
+                </div>
+                <p class="text-[11px] text-slate-400">הכינוי שיופיע לכל השחקנים בשולחן ובהצטרפות לחדרים</p>
+              </div>
+            </div>
+
+            <div class="relative flex items-center w-full sm:w-72">
+              <input type="text" id="player-name" placeholder="הכנס שם שחקן..." maxlength="12" class="lobby-field w-full pl-[4.5rem] pr-4 py-2.5 rounded-xl text-white font-bold text-sm placeholder-slate-500 focus:outline-none transition duration-200">
+              <div class="absolute left-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                <button id="clear-player-name-btn" type="button" style="display: none;" class="w-6 h-6 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-slate-400 hover:text-rose-400 items-center justify-center transition-all text-xs font-bold cursor-pointer active:scale-90" title="נקה שם">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </button>
+                <button id="random-name-btn" type="button" class="w-7 h-7 rounded-lg bg-slate-800/90 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center hover:scale-105 active:scale-[0.96] transition-transform text-xs cursor-pointer" title="כינוי אקראי">🎲</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Segmented Tabs Switcher (Visible on < md) -->
+          <div class="flex md:hidden items-center bg-slate-950/80 p-1 rounded-2xl border border-white/10 w-full shadow-inner">
+            <button id="tab-create-room" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/25 to-indigo-500/25 text-cyan-200 border border-cyan-400/40 shadow-sm cursor-pointer active:scale-[0.98]">
+              <span>⚔️</span>
+              <span>פתיחת שולחן</span>
+            </button>
+            <button id="tab-open-rooms" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white border border-transparent cursor-pointer active:scale-[0.98]">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>חדרים פתוחים</span>
+              <span id="tab-rooms-count" class="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 font-bold tabular-nums">0</span>
+            </button>
+          </div>
+
+          <!-- Main 2-Column Grid (Create on Right, Open Rooms on Left in RTL) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 items-stretch w-full">
+            
+            <!-- PANEL 1: CREATE NEW ROOM / PLAY (Default active tab on mobile, Right column on desktop) -->
+            <section id="panel-create-room" class="flex md:flex lobby-panel rounded-3xl p-4 sm:p-6 flex-col justify-between gap-4 relative z-20 text-right w-full min-w-0">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">⚔️</span>
+                    <h3 class="text-base sm:text-lg font-black text-white tracking-tight">פתיחת שולחן חדש</h3>
+                  </div>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">מארח משחק</span>
+                </div>
+
+                <!-- Mode & Player Count Selectors -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Game Mode Selector -->
+                  <div class="flex flex-col gap-1.5 relative z-10">
+                    <label for="game-mode" class="text-xs font-semibold text-slate-300 uppercase tracking-wider">מצב משחק</label>
+                    <div class="relative">
+                      <select id="game-mode" class="lobby-field w-full px-3.5 py-2.5 rounded-2xl text-white text-xs sm:text-sm focus:outline-none transition duration-200 appearance-none cursor-pointer">
+                        <option value="online">👥 חדר עם חברים</option>
+                        <option value="computer">💻 נגד המחשב</option>
+                        <option value="tutorial">🎓 משחק הדרכה (Tutorial)</option>
+                      </select>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Player Count Selector -->
+                  <div class="flex flex-col gap-1.5 relative z-10">
+                    <label for="player-count" class="text-xs font-semibold text-slate-300 uppercase tracking-wider">מספר שחקנים</label>
+                    <div class="relative">
+                      <select id="player-count" class="lobby-field w-full px-3.5 py-2.5 rounded-2xl text-white text-xs sm:text-sm focus:outline-none transition duration-200 appearance-none cursor-pointer font-sans tabular-nums">
+                        <option value="2">2 שחקנים</option>
+                        <option value="3">3 שחקנים</option>
+                        <option value="4">4 שחקנים</option>
+                      </select>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Optional Room Password (only for online friends mode) -->
+                <div id="room-password-wrap" class="flex flex-col gap-1.5 relative z-10">
+                  <div class="flex items-center justify-between">
+                    <label for="room-password" class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                      <span>🔒 סיסמה לחדר</span>
+                      <span class="text-[10px] font-medium text-slate-400 normal-case">(לא חובה)</span>
+                    </label>
+                    <span id="room-password-status" class="text-[10px] font-semibold text-emerald-400">פתוח לכולם 🌐</span>
+                  </div>
+                  <div class="relative flex items-center">
+                    <input type="password" id="room-password" placeholder="השאר ריק לחדר פתוח ללא סיסמה..." maxlength="20" autocomplete="off" class="lobby-field w-full pl-11 pr-4 py-2.5 rounded-2xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition duration-200">
+                    <button type="button" id="toggle-room-password-btn" class="absolute left-2 w-8 h-8 rounded-xl bg-slate-900/90 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center active:scale-[0.96] transition-transform duration-200 z-20 text-xs cursor-pointer" title="הצג / הסתר סיסמה">👁️</button>
+                  </div>
+                </div>
+
+                <!-- Create Room CTA Button -->
+                <button id="create-btn" type="button" class="w-full py-3.5 rounded-2xl font-black text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-cyan-950/30 transition duration-200 hover:scale-[1.01] active:scale-[0.96] cursor-pointer">
+                  התחל משחק 🎮
+                </button>
+              </div>
+
+              <!-- Install Game App Button -->
+              <div class="pt-3 border-t border-white/10 flex flex-col gap-2 mt-auto">
+                <button id="lobby-install-btn" type="button" class="w-full py-2.5 rounded-2xl font-bold text-xs bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/10 transition duration-200 hover:scale-[1.01] active:scale-[0.96] flex items-center justify-center gap-2 cursor-pointer">
+                  <span class="text-sm">📲</span>
+                  <span id="lobby-install-text">התקן את המשחק במכשיר (App)</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- PANEL 2: OPEN ROOMS TO JOIN -->
+            <section id="panel-open-rooms" class="hidden md:flex lobby-panel rounded-3xl p-4 sm:p-6 flex-col justify-between gap-4 relative z-20 text-right w-full min-w-0">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <div class="flex items-center gap-2.5">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                    </span>
+                    <h3 class="text-base sm:text-lg font-black text-white tracking-tight">חדרים פתוחים להצטרפות</h3>
+                    <span id="open-rooms-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 tabular-nums">0 חדרים</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400 flex items-center gap-1 font-medium shrink-0 whitespace-nowrap">
+                    <span class="whitespace-nowrap">שידור חי</span>
+                    <span class="text-emerald-400">⚡</span>
+                  </span>
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed">שולחנות שממתינים לשחקנים כעת. לחץ על 'הצטרף' כדי להיכנס מיד למשחק:</p>
+
+                <!-- Dynamic Open Rooms List -->
+                <div id="open-rooms-list" class="flex flex-col gap-2.5 max-h-[300px] min-h-[140px] overflow-y-auto pr-1 text-xs" dir="rtl">
+                  <!-- Populated dynamically via renderOpenRooms -->
+                </div>
+              </div>
+
+              <!-- Direct Code Join (At the bottom of Open Rooms panel) -->
+              <div class="pt-3 border-t border-white/10 flex flex-col gap-2 mt-auto">
+                <div class="flex items-center justify-between">
+                  <label for="room-code" class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <span>🔑 יש לך קוד חדר פרטי?</span>
+                  </label>
+                  <span class="text-[10px] text-slate-400">4 אותיות באנגלית</span>
+                </div>
+                <div class="grid grid-cols-[100px_minmax(0,1fr)] gap-2">
+                  <input type="text" id="room-code" placeholder="ABCD" maxlength="4" class="lobby-field w-full text-center uppercase font-black text-sm rounded-2xl text-white placeholder-slate-500 focus:outline-none py-2.5 tracking-wider">
+                  <button id="join-btn" type="button" class="py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/15 text-white border border-white/10 shadow-md transition duration-200 hover:scale-[1.01] active:scale-[0.96] flex items-center justify-center gap-2 cursor-pointer">
+                    <span>הצטרף לשולחן</span>
+                    <span>👥</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Bottom Feature Highlights Strip -->
+          <div class="mt-2 pt-3 border-t border-white/10 hidden sm:flex items-center justify-between text-[11px] text-slate-400 px-1 flex-wrap gap-2">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="inline-flex items-center gap-1.5"><span class="text-cyan-400">⚔️</span> <span>קרבות בזמן אמת</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-amber-400">✨</span> <span>קלפי כוח: 2, 3, 7, 8 ו-10</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-indigo-400">🎙️</span> <span>צ'אט קולי מובנה</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">💻</span> <span>אימון מול המחשב</span></span>
+            </div>
+            <div class="text-slate-500 font-mono text-[10px]">שיטהד אונליין</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+      WAITING LOBBY VIEW
+    ═══════════════════════════════════════════ -->
+    <div id="waiting-view" class="hidden flex-1 flex items-center justify-center my-6">
+      <div class="w-full max-w-md bg-slate-900/60 border border-slate-800 rounded-2xl p-8 backdrop-blur-xl shadow-xl text-center flex flex-col items-center gap-6">
+        <div class="w-16 h-16 rounded-full bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 text-indigo-400 text-2xl font-black animate-pulse">⏳</div>
+        <div>
+          <h2 class="text-xl font-bold">מחכים לשחקנים...</h2>
+          <p class="text-xs text-slate-400 mt-1">שלח את קוד החדר לחברים כדי להתחיל:</p>
+        </div>
+        
+        <div class="px-6 py-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-3xl font-black tracking-widest text-cyan-400 shadow-inner select-all cursor-pointer hover:bg-slate-900 transition" id="waiting-code-display" title="Click to copy">
+          ----
+        </div>
+
+        <div id="waiting-password-badge" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-bold">
+          <span>🔒</span>
+          <span>חדר מוגן בסיסמה</span>
+        </div>
+
+        <div class="text-xs text-slate-500">
+          שחקן: <span id="waiting-player-name" class="font-bold text-slate-400">---</span>
+        </div>
+
+        <!-- Voice Chat Widget in Waiting Room -->
+        <div id="waiting-voice-container" class="w-full flex flex-col items-center gap-2 pt-2 border-t border-slate-800/60">
+          <button type="button" id="waiting-voice-join-btn" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-950/50 flex items-center justify-center gap-2 transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer">
+            <span class="text-base">🎙️</span>
+            <span>הצטרף לצ'אט קולי</span>
+          </button>
+          
+          <div id="waiting-voice-active-panel" class="hidden flex items-center justify-center gap-2 bg-slate-950/90 border border-indigo-500/30 px-3 py-1.5 rounded-xl text-xs flex-wrap">
+            <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              בשיחה קולית
+            </span>
+            <button type="button" id="waiting-voice-mic-btn" class="voice-mic-toggle-btn px-2.5 py-1 rounded-lg font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 hover:bg-emerald-500/30 transition cursor-pointer">
+              <span class="voice-mic-icon">🎤</span>
+              <span class="voice-mic-label">פועל</span>
+            </button>
+            <span id="waiting-voice-count" class="text-slate-400 font-semibold px-1">👥 1</span>
+            <button type="button" id="waiting-voice-leave-btn" class="px-2 py-1 rounded-lg font-bold text-rose-400 hover:bg-rose-500/20 transition cursor-pointer" title="עזוב שיחה">❌ נתק</button>
+          </div>
+        </div>
+        
+        <button id="waiting-back-btn" class="mt-2 text-xs font-semibold text-slate-500 hover:text-slate-300 transition duration-200">ביטול וחזרה</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+      GAME BOARD VIEW
+    ═══════════════════════════════════════════ -->
+    <div id="game-view" class="hidden flex-1 flex flex-col gap-3">
+      
+      <!-- Room Code / Status Header -->
+      <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900/40 rounded-xl border border-slate-800/60 text-xs">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span class="text-slate-400">חדר: <span id="game-room-id" class="font-black text-cyan-400 tracking-wider">----</span></span>
+
+          <!-- Voice Controls Bar in Game View -->
+          <div id="game-voice-container" class="flex items-center">
+            <button type="button" id="game-voice-join-btn" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-sm flex items-center gap-1.5 transition duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer">
+              <span>🎙️</span>
+              <span class="hidden sm:inline">צ'אט קולי</span>
+            </button>
+            
+            <div id="game-voice-active-panel" class="hidden flex items-center gap-1.5 bg-slate-950/80 border border-indigo-500/30 px-2 py-0.5 rounded-lg text-xs">
+              <button type="button" id="game-voice-mic-btn" class="voice-mic-toggle-btn px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 hover:bg-emerald-500/30 transition cursor-pointer">
+                <span class="voice-mic-icon">🎤</span>
+                <span class="voice-mic-label hidden sm:inline">פועל</span>
+              </button>
+              <span id="game-voice-count" class="text-[10px] text-slate-400 font-semibold px-0.5">👥 1</span>
+              <button type="button" id="game-voice-leave-btn" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold text-rose-400 hover:bg-rose-500/20 transition cursor-pointer" title="עזוב שיחה">❌</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="swap-notification" class="hidden text-indigo-400 font-bold animate-pulse">שלב החלפה</div>
+          <div id="play-notification" class="hidden text-emerald-400 font-bold">שלב משחק</div>
+          <button id="lobby-btn" class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition duration-200">צא מהחדר 🚪</button>
+        </div>
+      </div>
+
+      <div id="table-arena" class="table-arena">
+        <div id="opponents-wrap"></div>
+
+        <!-- Discard and Draw Pile Center Zone -->
+        <div id="center-zone" class="table-center flex flex-col items-center justify-center">
+          <div class="flex justify-center items-start gap-3 sm:gap-16">
+            <div class="text-center">
+              <div id="draw-pile" class="mb-1"></div>
+              <span class="text-[10px] sm:text-xs text-slate-500 uppercase font-bold tracking-wider">קופה · <span id="draw-cnt" class="text-slate-400 font-semibold">0</span></span>
+            </div>
+            <div class="text-center">
+              <div id="disc-pile" class="mb-1"></div>
+              <span class="text-[10px] sm:text-xs text-slate-500 uppercase font-bold tracking-wider">ערימה · <span id="disc-cnt" class="text-slate-400 font-semibold">0</span></span>
+            </div>
+          </div>
+          <!-- 7 Restriction Warning -->
+          <div class="flex justify-center mt-2">
+            <div id="seven-warn" class="seven-warn hidden">הקלף הבא חייב להיות 7 ומטה</div>
+          </div>
+          <!-- Game Instruction Message -->
+          <p id="game-msg" class="text-center text-xs sm:text-sm text-slate-400 mt-2 min-h-[20px] font-medium"></p>
+        </div>
+
+        <!-- Human Player Zone -->
+        <div id="human-zone" class="game-zone table-seat seat-self flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+              <span id="player-name-display" class="text-sm font-semibold text-slate-300">אתה</span>
+              <span id="my-voice-badge" class="hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 border border-slate-700 text-slate-300"></span>
+            </div>
+            <div class="flex gap-2">
+              <span id="player-ready-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-indigo-500/20 text-indigo-400 border border-indigo-500/10">
+                מוכן
+              </span>
+              <span id="player-finished-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-500/20 text-emerald-400 border border-emerald-500/10">
+                👑 סיימת!
+              </span>
+              <span id="human-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-cyan-500/20 text-cyan-400 border border-cyan-500/10">
+                <span class="badge-dot bg-cyan-400"></span>התור שלך
+              </span>
+            </div>
+          </div>
+          <!-- Human Table Slots -->
+          <div id="human-table" class="flex justify-center gap-4 sm:gap-5 mb-3"></div>
+          <!-- Human Hand -->
+          <div id="human-hand" class="mb-3"></div>
+          
+          <!-- Controls Buttons Bar -->
+          <div class="flex justify-center gap-2.5 flex-wrap mt-auto pt-1">
+            <button id="play-btn" class="hidden px-6 py-2 rounded-xl font-bold text-sm bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-900/30 transition duration-200 disabled:opacity-30 disabled:cursor-not-allowed">שחק קלפים</button>
+            <button id="pick-btn" class="hidden px-6 py-2 rounded-xl font-bold text-sm bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-900/30 transition duration-200 disabled:opacity-30 disabled:cursor-not-allowed">קח ערימה</button>
+            <button id="start-btn" class="hidden px-6 py-2 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-white shadow-lg transition duration-200 hover:scale-105">סיימתי לבחור, בוא נתחיל! 🎮</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 mt-auto border-t border-slate-800/40 relative z-10">
+      <p class="text-xs text-slate-500">
+        המשחק פותח ע"י 
+        <a href="https://www.shaharsolutions.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold hover:underline transition duration-200">שחר פתרונות דיגיטליים</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Socket.IO library from CDN -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ═══════════════════════════════════════════
+      //  CONSTANTS & SUITS
+      // ═══════════════════════════════════════════
+      const RD = { 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'J', 12:'Q', 13:'K', 14:'A' };
+      const SS = { spades:'♠', hearts:'♥', diamonds:'♦', clubs:'♣' };
+      const el = id => document.getElementById(id);
+
+      // ═══════════════════════════════════════════
+      //  LOCAL CLIENT STATE
+      // ═══════════════════════════════════════════
+      let socket = null;
+      let name = '';
+      let currentRoomId = null;
+      let G = null; // Sanitized game state from server
+      let sel = []; // Selected card indices
+      let selSrc = null; // 'hand' | 'faceup'
+      let swapSel = null; // { src, idx }
+      let lastCardTap = { src: null, idx: null, time: 0 };
+      let playPending = false;
+      let winSoundPlayed = false;
+      let interjectionPending = false;
+      let currentTutorialStep = -1;
+      let pendingJoinRoomId = null;
+
+      // ═══════════════════════════════════════════
+      //  SOUND ENGINE (Web Audio API Synthesizer)
+      // ═══════════════════════════════════════════
+      const Snd = {
+        ctx: null,
+        muted: false,
+        getCtx() {
+          if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          return this.ctx;
+        },
+        play(type) {
+          if (this.muted) return;
+          try {
+            const ctx = this.getCtx();
+            const now = ctx.currentTime;
+            
+            if (type === 'click') {
+              // Subtle tactile popping click
+              const osc = ctx.createOscillator();
+              const gainNode = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(800, now);
+              osc.frequency.exponentialRampToValueAtTime(200, now + 0.03);
+              gainNode.gain.setValueAtTime(0.04, now);
+              gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+              osc.connect(gainNode);
+              gainNode.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.03);
+            }
+            else if (type === 'card') {
+              // Bandpass-filtered paper friction noise + triangle sweep
+              const bufferSize = ctx.sampleRate * 0.12;
+              const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+              const data = buffer.getChannelData(0);
+              for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+              }
+              const noise = ctx.createBufferSource();
+              noise.buffer = buffer;
+              const filter = ctx.createBiquadFilter();
+              filter.type = 'bandpass';
+              filter.frequency.setValueAtTime(1000, now);
+              filter.Q.setValueAtTime(3, now);
+              const noiseGain = ctx.createGain();
+              noiseGain.gain.setValueAtTime(0.06, now);
+              noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+              noise.connect(filter);
+              filter.connect(noiseGain);
+              noiseGain.connect(ctx.destination);
+              noise.start(now);
+
+              const osc = ctx.createOscillator();
+              const oscGain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(350, now);
+              osc.frequency.exponentialRampToValueAtTime(120, now + 0.1);
+              oscGain.gain.setValueAtTime(0.06, now);
+              oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+              osc.connect(oscGain);
+              oscGain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.1);
+            }
+            else if (type === 'swap') {
+              // Quick card slide / zoom sweep
+              const osc = ctx.createOscillator();
+              const gainNode = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(300, now);
+              osc.frequency.exponentialRampToValueAtTime(600, now + 0.12);
+              gainNode.gain.setValueAtTime(0.06, now);
+              gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+              osc.connect(gainNode);
+              gainNode.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.12);
+            }
+            else if (type === 'deal') {
+              // Rapid cards-dealing flick suite
+              for (let i = 0; i < 6; i++) {
+                const time = now + i * 0.07;
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600 - i * 40, time);
+                osc.frequency.exponentialRampToValueAtTime(200, time + 0.05);
+                gainNode.gain.setValueAtTime(0.03, time);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(time);
+                osc.stop(time + 0.05);
+              }
+              // Upbeat pentatonic chime at end of dealing
+              const chimeOsc = ctx.createOscillator();
+              const chimeGain = ctx.createGain();
+              chimeOsc.type = 'sine';
+              chimeOsc.frequency.setValueAtTime(523.25, now + 0.45);
+              chimeOsc.frequency.exponentialRampToValueAtTime(659.25, now + 0.6);
+              chimeGain.gain.setValueAtTime(0, now);
+              chimeGain.gain.setValueAtTime(0, now + 0.45);
+              chimeGain.gain.linearRampToValueAtTime(0.06, now + 0.48);
+              chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+              chimeOsc.connect(chimeGain);
+              chimeGain.connect(ctx.destination);
+              chimeOsc.start(now + 0.45);
+              chimeOsc.stop(now + 0.85);
+            }
+            else if (type === 'turn') {
+              // Soft premium glass chime (F5 to C6)
+              const notes = [698.46, 1046.50];
+              notes.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                gainNode.gain.setValueAtTime(0.06, now + idx * 0.08);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(now + idx * 0.08);
+                osc.stop(now + idx * 0.08 + 0.4);
+              });
+            }
+            else if (type === 'magic') {
+              // Sparkle arpeggio chord
+              const scale = [784, 1047, 1319, 1568];
+              scale.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+                gainNode.gain.setValueAtTime(0.06, now + idx * 0.04);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.04 + 0.3);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(now + idx * 0.04);
+                osc.stop(now + idx * 0.04 + 0.3);
+              });
+            }
+            else if (type === 'magic-2') {
+              // Bouncy bubble boing reset
+              [0, 0.06].forEach((delay) => {
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(250, now + delay);
+                osc.frequency.exponentialRampToValueAtTime(500, now + delay + 0.08);
+                gainNode.gain.setValueAtTime(0.06, now + delay);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.08);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(now + delay);
+                osc.stop(now + delay + 0.08);
+              });
+            }
+            else if (type === 'magic-3') {
+              // Airy transparent glassy wind chime
+              const highNotes = [1568, 1760, 2093, 2349];
+              highNotes.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+                gainNode.gain.setValueAtTime(0.03, now + idx * 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.25);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(now + idx * 0.05);
+                osc.stop(now + idx * 0.05 + 0.25);
+              });
+            }
+            else if (type === 'burn') {
+              // Deep white noise fire burst + sawtooth sweep
+              const bufferSize = ctx.sampleRate * 0.4;
+              const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+              const data = buffer.getChannelData(0);
+              for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+              }
+              const noise = ctx.createBufferSource();
+              noise.buffer = buffer;
+              const filter = ctx.createBiquadFilter();
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(600, now);
+              filter.frequency.exponentialRampToValueAtTime(100, now + 0.35);
+              const noiseGain = ctx.createGain();
+              noiseGain.gain.setValueAtTime(0.15, now);
+              noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+              noise.connect(filter);
+              filter.connect(noiseGain);
+              noiseGain.connect(ctx.destination);
+              noise.start(now);
+
+              const osc = ctx.createOscillator();
+              const oscGain = ctx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(300, now);
+              osc.frequency.exponentialRampToValueAtTime(50, now + 0.35);
+              oscGain.gain.setValueAtTime(0.1, now);
+              oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+              osc.connect(oscGain);
+              oscGain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.38);
+            }
+            else if (type === 'pickup') {
+              // Descending cartoon sliding whistle
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(550, now);
+              osc.frequency.linearRampToValueAtTime(120, now + 0.35);
+              
+              const vib = ctx.createOscillator();
+              const vibGain = ctx.createGain();
+              vib.frequency.value = 15;
+              vibGain.gain.value = 25;
+              vib.connect(vibGain);
+              vibGain.connect(osc.frequency);
+              
+              gain.gain.setValueAtTime(0.14, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+              
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              
+              vib.start(now);
+              osc.start(now);
+              vib.stop(now + 0.35);
+              osc.stop(now + 0.35);
+            }
+            else if (type === 'join') {
+              // Cheerful bubble chime double pop
+              const notes = [440, 554.37];
+              notes.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                gainNode.gain.setValueAtTime(0.06, now + idx * 0.06);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.18);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(now + idx * 0.06);
+                osc.stop(now + idx * 0.06 + 0.18);
+              });
+            }
+            else if (type === 'error') {
+              // Double square warning blits
+              [0, 0.12].forEach(delay => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(130, now + delay);
+                gain.gain.setValueAtTime(0.08, now + delay);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + delay + 0.08);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + delay); osc.stop(now + delay + 0.08);
+              });
+            }
+            else if (type === 'victory') {
+              // Rising grand arpeggio fanfare
+              const chord = [261.63, 329.63, 392.00, 523.25, 659.25, 784.00, 1046.50];
+              chord.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = (idx % 2 === 0) ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                gainNode.gain.setValueAtTime(0.06, now + idx * 0.06);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.45);
+                osc.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(now + idx * 0.06);
+                osc.stop(now + idx * 0.06 + 0.45);
+              });
+            }
+            else if (type === 'defeat') {
+              // Trombone comedy slide wah-wah
+              const notes = [293.66, 277.18, 261.63, 220.00];
+              notes.forEach((freq, idx) => {
+                const time = now + idx * 0.18;
+                const osc = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                osc.type = 'sawtooth';
+                
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1000, time);
+                filter.frequency.exponentialRampToValueAtTime(200, time + 0.22);
+                
+                osc.frequency.setValueAtTime(freq, time);
+                osc.frequency.linearRampToValueAtTime(freq - 15, time + 0.2);
+                
+                gainNode.gain.setValueAtTime(0.06, time);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+                
+                osc.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                osc.start(time);
+                osc.stop(time + 0.22);
+              });
+            }
+            else if (type === 'skip') {
+              // Descending alarm sweep + double mute tap
+              const osc = ctx.createOscillator();
+              const gainNode = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(400, now);
+              osc.frequency.linearRampToValueAtTime(150, now + 0.15);
+              gainNode.gain.setValueAtTime(0.06, now);
+              gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+              osc.connect(gainNode);
+              gainNode.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.15);
+
+              // Sharp high chime to mark the skip block
+              const ch = ctx.createOscillator();
+              const chGain = ctx.createGain();
+              ch.type = 'sine';
+              ch.frequency.setValueAtTime(880, now + 0.05);
+              chGain.gain.setValueAtTime(0, now);
+              chGain.gain.setValueAtTime(0, now + 0.05);
+              chGain.gain.linearRampToValueAtTime(0.05, now + 0.06);
+              chGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+              ch.connect(chGain);
+              chGain.connect(ctx.destination);
+              ch.start(now + 0.05);
+              ch.stop(now + 0.25);
+            }
+          } catch (e) {
+            console.error('Audio play failed', e);
+          }
+        }
+      };
+
+      const renderBoard = () => { if (typeof render === 'function') render(); };
+
+      // ═══════════════════════════════════════════
+      //  VOIP / WEBRTC VOICE CHAT ENGINE
+      // ═══════════════════════════════════════════
+      const VoiceChat = {
+        active: false,
+        isMuted: false,
+        isSpeaking: false,
+        localStream: null,
+        peers: new Map(), // peerId -> { pc, candidatesQueue }
+        audioElements: new Map(), // peerId -> HTMLAudioElement
+        voiceUsers: new Map(), // peerId -> { id, name, isMuted, isSpeaking }
+        audioCtx: null,
+        analyser: null,
+        speakingCheckTimer: null,
+
+        async join() {
+          if (!currentRoomId) {
+            toast('אין חדר פעיל להצטרפות לצ\'אט', 'warning');
+            return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            toast('הדפדפן אינו תומך בצ\'אט קולי או שאינך בחיבור HTTPS מאובטח', 'warning');
+            return;
+          }
+
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              audio: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+              },
+              video: false
+            });
+
+            this.localStream = stream;
+            this.active = true;
+            this.isMuted = false;
+            this.isSpeaking = false;
+
+            this.setupAudioAnalysis(stream);
+
+            if (socket) {
+              socket.emit('voice-join', { roomId: currentRoomId });
+            }
+
+            toast('התחברת לצ\'אט הקולי! 🎙️', 'info');
+            Snd.play('click');
+            this.updateUI();
+            if (G) render();
+          } catch (err) {
+            console.error('Microphone access error:', err);
+            if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+              toast('לא ניתנה הרשאה למיקרופון בדפדפן', 'warning');
+            } else if (err.name === 'NotFoundError') {
+              toast('לא נמצא מיקרופון מחובר במכשיר', 'warning');
+            } else {
+              toast('שגיאה בהפעלת מיקרופון: ' + (err.message || 'נסה שוב'), 'warning');
+            }
+          }
+        },
+
+        setupAudioAnalysis(stream) {
+          try {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            this.audioCtx = new AudioContextClass();
+            if (this.audioCtx.state === 'suspended') {
+              this.audioCtx.resume();
+            }
+            this.analyser = this.audioCtx.createAnalyser();
+            this.analyser.fftSize = 256;
+            const source = this.audioCtx.createMediaStreamSource(stream);
+            source.connect(this.analyser);
+
+            let silenceCount = 0;
+            const pcmData = new Uint8Array(this.analyser.fftSize);
+
+            this.speakingCheckTimer = setInterval(() => {
+              if (!this.active || this.isMuted || !this.analyser) {
+                if (this.isSpeaking) {
+                  this.isSpeaking = false;
+                  if (socket) socket.emit('voice-speaking', { isSpeaking: false });
+                  this.updateUI();
+                  if (G) render();
+                }
+                return;
+              }
+
+              this.analyser.getByteTimeDomainData(pcmData);
+              let sumSquares = 0.0;
+              for (let i = 0; i < pcmData.length; i++) {
+                const norm = (pcmData[i] - 128) / 128;
+                sumSquares += norm * norm;
+              }
+              const rms = Math.sqrt(sumSquares / pcmData.length);
+
+              if (rms > 0.035) {
+                silenceCount = 0;
+                if (!this.isSpeaking) {
+                  this.isSpeaking = true;
+                  if (socket) socket.emit('voice-speaking', { isSpeaking: true });
+                  this.updateUI();
+                  if (G) render();
+                }
+              } else {
+                silenceCount++;
+                if (silenceCount >= 3 && this.isSpeaking) {
+                  this.isSpeaking = false;
+                  if (socket) socket.emit('voice-speaking', { isSpeaking: false });
+                  this.updateUI();
+                  if (G) render();
+                }
+              }
+            }, 100);
+          } catch (e) {
+            console.warn('Audio analysis setup error:', e);
+          }
+        },
+
+        toggleMute() {
+          if (!this.localStream) return;
+          this.isMuted = !this.isMuted;
+          this.localStream.getAudioTracks().forEach(track => {
+            track.enabled = !this.isMuted;
+          });
+          if (this.isMuted && this.isSpeaking) {
+            this.isSpeaking = false;
+            if (socket) socket.emit('voice-speaking', { isSpeaking: false });
+          }
+          if (socket) socket.emit('voice-mute-toggle', { isMuted: this.isMuted });
+          toast(this.isMuted ? 'מיקרופון הושתק 🔇' : 'מיקרופון פעיל 🎤', 'info');
+          Snd.play('click');
+          this.updateUI();
+          if (G) render();
+        },
+
+        createPeer(peerId, isInitiator) {
+          if (this.peers.has(peerId)) {
+            const existing = this.peers.get(peerId);
+            try { existing.pc.close(); } catch (e) {}
+            this.peers.delete(peerId);
+          }
+
+          const pc = new RTCPeerConnection({
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' },
+              { urls: 'stun:stun2.l.google.com:19302' }
+            ]
+          });
+
+          const peerObj = {
+            pc,
+            candidatesQueue: []
+          };
+          this.peers.set(peerId, peerObj);
+
+          if (this.localStream) {
+            this.localStream.getTracks().forEach(track => {
+              pc.addTrack(track, this.localStream);
+            });
+          }
+
+          pc.onicecandidate = (event) => {
+            if (event.candidate && socket) {
+              socket.emit('voice-signal', {
+                to: peerId,
+                signal: { type: 'candidate', candidate: event.candidate }
+              });
+            }
+          };
+
+          pc.ontrack = (event) => {
+            let audioEl = this.audioElements.get(peerId);
+            if (!audioEl) {
+              audioEl = document.createElement('audio');
+              audioEl.autoplay = true;
+              audioEl.setAttribute('playsinline', 'true');
+              audioEl.style.display = 'none';
+              document.body.appendChild(audioEl);
+              this.audioElements.set(peerId, audioEl);
+            }
+            audioEl.srcObject = event.streams[0];
+            audioEl.play().catch(e => console.warn('Audio play error:', e));
+          };
+
+          pc.oniceconnectionstatechange = () => {
+            if (pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'closed') {
+              this.cleanupPeer(peerId);
+            }
+          };
+
+          if (isInitiator) {
+            pc.createOffer()
+              .then(offer => pc.setLocalDescription(offer))
+              .then(() => {
+                if (socket) {
+                  socket.emit('voice-signal', {
+                    to: peerId,
+                    signal: { type: 'offer', sdp: pc.localDescription }
+                  });
+                }
+              })
+              .catch(err => console.error('Error creating offer:', err));
+          }
+
+          return peerObj;
+        },
+
+        async handleSignal(from, signal) {
+          if (!this.active || !this.localStream || !signal) return;
+
+          let peerObj = this.peers.get(from);
+
+          if (signal.type === 'offer') {
+            peerObj = this.createPeer(from, false);
+            try {
+              await peerObj.pc.setRemoteDescription(new RTCSessionDescription(signal.sdp));
+              if (peerObj.candidatesQueue.length > 0) {
+                for (const cand of peerObj.candidatesQueue) {
+                  await peerObj.pc.addIceCandidate(new RTCIceCandidate(cand)).catch(e => console.warn(e));
+                }
+                peerObj.candidatesQueue = [];
+              }
+              const answer = await peerObj.pc.createAnswer();
+              await peerObj.pc.setLocalDescription(answer);
+              if (socket) {
+                socket.emit('voice-signal', {
+                  to: from,
+                  signal: { type: 'answer', sdp: peerObj.pc.localDescription }
+                });
+              }
+            } catch (e) {
+              console.error('Error handling offer signal:', e);
+            }
+          } else if (signal.type === 'answer') {
+            if (peerObj) {
+              try {
+                await peerObj.pc.setRemoteDescription(new RTCSessionDescription(signal.sdp));
+                if (peerObj.candidatesQueue.length > 0) {
+                  for (const cand of peerObj.candidatesQueue) {
+                    await peerObj.pc.addIceCandidate(new RTCIceCandidate(cand)).catch(e => console.warn(e));
+                  }
+                  peerObj.candidatesQueue = [];
+                }
+              } catch (e) {
+                console.error('Error handling answer signal:', e);
+              }
+            }
+          } else if (signal.type === 'candidate') {
+            if (peerObj && peerObj.pc) {
+              if (peerObj.pc.remoteDescription && peerObj.pc.remoteDescription.type) {
+                peerObj.pc.addIceCandidate(new RTCIceCandidate(signal.candidate)).catch(e => console.warn(e));
+              } else {
+                peerObj.candidatesQueue.push(signal.candidate);
+              }
+            }
+          }
+        },
+
+        handleUsersList(users) {
+          if (!Array.isArray(users)) return;
+          users.forEach(u => {
+            this.voiceUsers.set(u.id, {
+              id: u.id,
+              name: u.name,
+              isMuted: !!u.isMuted,
+              isSpeaking: false
+            });
+            this.createPeer(u.id, true);
+          });
+          this.updateUI();
+          if (G) render();
+        },
+
+        handleUserJoined(user) {
+          if (!user || !user.id) return;
+          this.voiceUsers.set(user.id, {
+            id: user.id,
+            name: user.name,
+            isMuted: !!user.isMuted,
+            isSpeaking: false
+          });
+          toast(`${user.name} הצטרף/ה לצ'אט הקולי 🎙️`, 'info');
+          this.updateUI();
+          if (G) render();
+        },
+
+        handleUserLeft(userId) {
+          const user = this.voiceUsers.get(userId);
+          if (user) {
+            toast(`${user.name} עזב/ה את הצ'אט הקולי`, 'info');
+          }
+          this.cleanupPeer(userId);
+          this.voiceUsers.delete(userId);
+          this.updateUI();
+          if (G) render();
+        },
+
+        handleUserMuted(userId, isMuted) {
+          const user = this.voiceUsers.get(userId);
+          if (user) {
+            user.isMuted = !!isMuted;
+            if (isMuted) user.isSpeaking = false;
+            this.updateUI();
+            if (G) render();
+          }
+        },
+
+        handleUserSpeaking(userId, isSpeaking) {
+          const user = this.voiceUsers.get(userId);
+          if (user) {
+            user.isSpeaking = !!isSpeaking;
+            this.updateUI();
+            if (G) render();
+          }
+        },
+
+        cleanupPeer(userId) {
+          if (this.peers.has(userId)) {
+            try { this.peers.get(userId).pc.close(); } catch (e) {}
+            this.peers.delete(userId);
+          }
+          if (this.audioElements.has(userId)) {
+            try {
+              const el = this.audioElements.get(userId);
+              el.pause();
+              el.srcObject = null;
+              el.remove();
+            } catch (e) {}
+            this.audioElements.delete(userId);
+          }
+        },
+
+        leave() {
+          if (!this.active && !this.localStream) return;
+          this.active = false;
+          this.isMuted = false;
+          this.isSpeaking = false;
+
+          if (this.speakingCheckTimer) {
+            clearInterval(this.speakingCheckTimer);
+            this.speakingCheckTimer = null;
+          }
+
+          if (this.localStream) {
+            this.localStream.getTracks().forEach(track => {
+              try { track.stop(); } catch (e) {}
+            });
+            this.localStream = null;
+          }
+
+          if (this.audioCtx) {
+            try { this.audioCtx.close(); } catch (e) {}
+            this.audioCtx = null;
+            this.analyser = null;
+          }
+
+          for (const [peerId, peerObj] of this.peers.entries()) {
+            try { peerObj.pc.close(); } catch (e) {}
+          }
+          this.peers.clear();
+
+          for (const [peerId, audioEl] of this.audioElements.entries()) {
+            try {
+              audioEl.pause();
+              audioEl.srcObject = null;
+              audioEl.remove();
+            } catch (e) {}
+          }
+          this.audioElements.clear();
+
+          this.voiceUsers.clear();
+
+          if (socket) {
+            socket.emit('voice-leave');
+          }
+
+          this.updateUI();
+          if (G) render();
+        },
+
+        updateUI() {
+          const isJoined = this.active;
+          const count = (this.active ? 1 : 0) + this.voiceUsers.size;
+          const countText = `👥 ${count}`;
+
+          const gameJoinBtn = el('game-voice-join-btn');
+          const gameActivePanel = el('game-voice-active-panel');
+          const gameCount = el('game-voice-count');
+          if (gameJoinBtn && gameActivePanel) {
+            gameJoinBtn.classList.toggle('hidden', isJoined);
+            gameActivePanel.classList.toggle('hidden', !isJoined);
+            if (gameCount) gameCount.textContent = countText;
+          }
+
+          const waitJoinBtn = el('waiting-voice-join-btn');
+          const waitActivePanel = el('waiting-voice-active-panel');
+          const waitCount = el('waiting-voice-count');
+          if (waitJoinBtn && waitActivePanel) {
+            waitJoinBtn.classList.toggle('hidden', isJoined);
+            waitActivePanel.classList.toggle('hidden', !isJoined);
+            if (waitCount) waitCount.textContent = countText;
+          }
+
+          const micBtns = document.querySelectorAll('.voice-mic-toggle-btn');
+          micBtns.forEach(btn => {
+            const iconEl = btn.querySelector('.voice-mic-icon');
+            const labelEl = btn.querySelector('.voice-mic-label');
+            if (this.isMuted) {
+              if (iconEl) iconEl.textContent = '🔇';
+              if (labelEl) labelEl.textContent = 'מושתק';
+              btn.className = 'voice-mic-toggle-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1 hover:bg-rose-500/30 transition cursor-pointer';
+            } else {
+              if (iconEl) iconEl.textContent = '🎤';
+              if (labelEl) labelEl.textContent = 'פועל';
+              btn.className = 'voice-mic-toggle-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 hover:bg-emerald-500/30 transition cursor-pointer';
+            }
+          });
+
+          const myBadge = el('my-voice-badge');
+          const humanZone = el('human-zone');
+          if (myBadge) {
+            if (isJoined) {
+              myBadge.classList.remove('hidden');
+              if (this.isSpeaking && !this.isMuted) {
+                myBadge.innerHTML = '<span class="inline-flex items-center gap-0.5 text-emerald-400"><span class="voice-bar-anim"></span><span class="voice-bar-anim"></span><span class="voice-bar-anim"></span></span><span class="text-emerald-400 font-semibold text-[10px]">מדבר</span>';
+                myBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/30 text-emerald-300';
+              } else if (this.isMuted) {
+                myBadge.innerHTML = '<span>🔇</span><span class="text-[10px]">מושתק</span>';
+                myBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 border border-rose-500/20 text-rose-400';
+              } else {
+                myBadge.innerHTML = '<span>🎤</span><span class="text-[10px]">בשיחה</span>';
+                myBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 border border-indigo-500/30 text-indigo-300';
+              }
+            } else {
+              myBadge.classList.add('hidden');
+            }
+          }
+
+          if (humanZone) {
+            humanZone.classList.toggle('voice-speaking-glow', isJoined && !this.isMuted && this.isSpeaking);
+          }
+        }
+      };
+
+      // Connect to websocket server
+      function connectSocket() {
+        if (socket) return;
+        // Connect directly to Hetzner backend for native WebSocket support; use local origin in development.
+        const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        const socketUrl = window.location.protocol === 'file:'
+          ? 'http://localhost:3000'
+          : (isLocalhost ? undefined : 'https://server.shaharsolutions.com');
+        
+        const clientHints = {
+          timezone: (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : '',
+          language: navigator.language || navigator.userLanguage || ''
+        };
+
+        socket = io(socketUrl, {
+          path: '/shithead/socket.io',
+          transports: ['polling', 'websocket'],
+          auth: {
+            clientHints
+          }
+        });
+
+        // Optional background client-side geo lookup
+        try {
+          fetch('https://ipwho.is/')
+            .then(r => r.json())
+            .then(data => {
+              if (data && data.success && socket && socket.connected) {
+                socket.emit('client-geo-report', {
+                  country: data.country,
+                  countryCode: data.country_code,
+                  city: data.city,
+                  isp: data.connection?.isp
+                });
+              }
+            })
+            .catch(() => {});
+        } catch (_) {}
+
+        // ═══════════════════════════════════════════
+        //  SOCKET SOCKET LISTENERS
+        // ═══════════════════════════════════════════
+        socket.on('open-rooms-list', (openRooms) => {
+          renderOpenRooms(openRooms);
+        });
+        socket.on('room-created', ({ roomId, hasPassword }) => {
+          hidePasswordModal();
+          currentRoomId = roomId;
+          el('lobby-view').classList.add('hidden');
+          el('waiting-view').classList.remove('hidden');
+          el('game-view').classList.add('hidden');
+          el('waiting-code-display').textContent = roomId;
+          el('waiting-player-name').textContent = name;
+          const passBadge = el('waiting-password-badge');
+          if (passBadge) passBadge.classList.toggle('hidden', !hasPassword);
+          updateRulesBtnVisibility();
+          VoiceChat.updateUI();
+        });
+
+        socket.on('room-joined', ({ roomId, hasPassword }) => {
+          hidePasswordModal();
+          currentRoomId = roomId;
+          el('lobby-view').classList.add('hidden');
+          el('waiting-view').classList.remove('hidden');
+          el('game-view').classList.add('hidden');
+          el('waiting-code-display').textContent = roomId;
+          el('waiting-player-name').textContent = name;
+          const passBadge = el('waiting-password-badge');
+          if (passBadge) passBadge.classList.toggle('hidden', !hasPassword);
+          updateRulesBtnVisibility();
+          VoiceChat.updateUI();
+        });
+
+        socket.on('password-required', ({ roomId, hostName }) => {
+          openPasswordModal(roomId, hostName);
+          Snd.play('click');
+        });
+
+        socket.on('password-error', ({ msg }) => {
+          const errEl = el('password-modal-error');
+          if (errEl) {
+            errEl.textContent = msg || 'סיסמת החדר שגויה, נסה שוב.';
+            errEl.classList.remove('hidden');
+          }
+          const passInput = el('join-room-password');
+          if (passInput) {
+            passInput.focus();
+            passInput.select();
+          }
+          Snd.play('error');
+        });
+
+        socket.on('game-start', ({ roomId }) => {
+          hidePasswordModal();
+          currentRoomId = roomId;
+          el('lobby-view').classList.add('hidden');
+          el('waiting-view').classList.add('hidden');
+          el('game-view').classList.remove('hidden');
+          el('game-room-id').textContent = roomId;
+          sel = [];
+          selSrc = null;
+          swapSel = null;
+          winSoundPlayed = false;
+          interjectionPending = false;
+          hideWinModal();
+          updateRulesBtnVisibility();
+          VoiceChat.updateUI();
+          Snd.play('deal'); // DEAL SOUND AT GAME START
+        });
+
+        socket.on('state-update', (state) => {
+          const oldTurnIdx = G ? G.turnIdx : null;
+          const wasMyTurn = G ? (G.players.findIndex(p => p.isSelf) === G.turnIdx) : false;
+          
+          G = state;
+          interjectionPending = false;
+          playPending = false;
+          lastCardTap = { src: null, idx: null, time: 0 };
+          render();
+
+          // Trigger Turn warning if turn changed to self
+          if (G.phase === 'play') {
+            const myIdx = G.players.findIndex(p => p.isSelf);
+            const isMyTurn = G.turnIdx === myIdx;
+            if (isMyTurn && !wasMyTurn) {
+              Snd.play('turn');
+            }
+          }
+        });
+
+        socket.on('toast-msg', ({ msg, type }) => {
+          toast(msg, type);
+          if (type === 'burn') Snd.play('burn');
+          else if (type === 'special') Snd.play('magic');
+          else if (type === 'warning') Snd.play('error');
+          else if (type === 'skip') {
+            Snd.play('skip');
+            triggerSkipAnimation();
+          }
+          else if (msg.includes('שיחק')) {
+            if (msg.includes('שיחק 2')) Snd.play('magic-2');
+            else if (msg.includes('שיחק 3')) Snd.play('magic-3');
+            else Snd.play('card');
+          }
+          else if (msg.includes('לקח')) Snd.play('pickup');
+          else if (msg.includes('הצטרף')) Snd.play('join');
+        });
+
+        socket.on('error-msg', (msg) => {
+          interjectionPending = false;
+          playPending = false;
+          lastCardTap = { src: null, idx: null, time: 0 };
+          sel = [];
+          selSrc = null;
+          toast(msg, 'warning');
+          Snd.play('error');
+          render();
+        });
+
+        socket.on('opponent-disconnected', ({ msg }) => {
+          toast(msg, 'warning');
+          setTimeout(() => {
+            resetToLobby();
+          }, 2000);
+        });
+
+        // Voice Chat Socket Listeners
+        socket.on('voice-users-list', ({ users }) => {
+          VoiceChat.handleUsersList(users);
+        });
+
+        socket.on('voice-user-joined', (user) => {
+          VoiceChat.handleUserJoined(user);
+        });
+
+        socket.on('voice-signal', ({ from, signal }) => {
+          VoiceChat.handleSignal(from, signal);
+        });
+
+        socket.on('voice-user-muted', ({ id, isMuted }) => {
+          VoiceChat.handleUserMuted(id, isMuted);
+        });
+
+        socket.on('voice-user-speaking', ({ id, isSpeaking }) => {
+          VoiceChat.handleUserSpeaking(id, isSpeaking);
+        });
+
+        socket.on('voice-user-left', ({ id }) => {
+          VoiceChat.handleUserLeft(id);
+        });
+      }
+
+      function updateRulesBtnVisibility() {
+        const waitingView = el('waiting-view');
+        const gameView = el('game-view');
+        const rulesBtn = el('in-game-rules-btn');
+        if (!rulesBtn) return;
+        const inRoom = (waitingView && !waitingView.classList.contains('hidden')) || (gameView && !gameView.classList.contains('hidden'));
+        if (inRoom) {
+          rulesBtn.classList.remove('hidden');
+        } else {
+          rulesBtn.classList.add('hidden');
+        }
+      }
+
+      // Reset application back to lobby screen
+      function resetToLobby() {
+        currentRoomId = null;
+        VoiceChat.leave();
+        G = null;
+        sel = [];
+        selSrc = null;
+        swapSel = null;
+        lastCardTap = { src: null, idx: null, time: 0 };
+        playPending = false;
+        winSoundPlayed = false;
+        interjectionPending = false;
+        currentTutorialStep = -1;
+        hideWinModal();
+        hidePasswordModal();
+        el('lobby-view').classList.remove('hidden');
+        el('waiting-view').classList.add('hidden');
+        el('game-view').classList.add('hidden');
+        el('tutorial-guide').classList.add('hidden');
+        el('tutorial-toggle-btn').classList.add('hidden');
+        updateRulesBtnVisibility();
+        if (typeof switchLobbyTab === 'function') {
+          switchLobbyTab('create');
+        }
+        if (socket) {
+          socket.disconnect();
+          socket = null;
+        }
+        connectSocket();
+      }
+
+      // ═══════════════════════════════════════════
+      //  LOBBY USER ACTIONS
+      // ═══════════════════════════════════════════
+      function openPasswordModal(roomId, hostName) {
+        pendingJoinRoomId = roomId;
+        const modal = el('password-modal');
+        const sub = el('password-modal-subtitle');
+        const err = el('password-modal-error');
+        const passInput = el('join-room-password');
+        if (sub) {
+          sub.textContent = hostName
+            ? `הזן את הסיסמה כדי להצטרף לחדר ${roomId} של ${hostName}`
+            : `הזן את הסיסמה כדי להצטרף לחדר ${roomId}`;
+        }
+        if (err) err.classList.add('hidden');
+        if (passInput) passInput.value = '';
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(() => {
+          if (passInput) passInput.focus();
+        }, 50);
+      }
+
+      function hidePasswordModal() {
+        pendingJoinRoomId = null;
+        const modal = el('password-modal');
+        const err = el('password-modal-error');
+        const passInput = el('join-room-password');
+        if (modal) modal.classList.add('hidden');
+        if (err) err.classList.add('hidden');
+        if (passInput) passInput.value = '';
+      }
+
+      function handleCreate() {
+        const input = el('player-name').value.trim();
+        if (!input) {
+          toast('נא להזין שם לפני שמתחילים', 'warning');
+          return;
+        }
+        localStorage.setItem('shithead_player_name', input);
+        name = input;
+        const roomPasswordInput = el('room-password');
+        const password = roomPasswordInput ? roomPasswordInput.value.trim() : '';
+        let mode = el('game-mode').value;
+        if (password && mode !== 'online') {
+          mode = 'online';
+          el('game-mode').value = 'online';
+        }
+        connectSocket();
+        socket.emit('create-room', {
+          name,
+          mode,
+          playerCount: el('player-count').value,
+          password
+        });
+      }
+
+      function handleJoin() {
+        const input = el('player-name').value.trim();
+        const code = el('room-code').value.trim().toUpperCase();
+        if (!input) {
+          toast('נא להזין שם לפני שמצטרפים', 'warning');
+          return;
+        }
+        if (code.length !== 4) {
+          toast('קוד החדר חייב להיות בן 4 אותיות', 'warning');
+          return;
+        }
+        localStorage.setItem('shithead_player_name', input);
+        name = input;
+        connectSocket();
+        socket.emit('join-room', { name, roomId: code });
+      }
+
+      function handleJoinRoom(roomId, hasPassword, hostName) {
+        const input = el('player-name').value.trim();
+        if (!input) {
+          toast('נא להזין שם לפני שמצטרפים', 'warning');
+          el('player-name').focus();
+          return;
+        }
+        localStorage.setItem('shithead_player_name', input);
+        name = input;
+        connectSocket();
+        if (hasPassword) {
+          openPasswordModal(roomId, hostName);
+          Snd.play('click');
+          return;
+        }
+        socket.emit('join-room', { name, roomId });
+      }
+      window.handleJoinRoom = handleJoinRoom;
+
+      function switchLobbyTab(tab) {
+        const openPanel = el('panel-open-rooms');
+        const createPanel = el('panel-create-room');
+        const tabOpen = el('tab-open-rooms');
+        const tabCreate = el('tab-create-room');
+        if (!openPanel || !createPanel) return;
+
+        if (tab === 'open') {
+          openPanel.classList.remove('hidden');
+          openPanel.classList.add('flex');
+          createPanel.classList.add('hidden');
+          createPanel.classList.remove('flex');
+          if (tabOpen) {
+            tabOpen.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500/25 to-teal-500/25 text-emerald-300 border border-emerald-500/40 shadow-sm cursor-pointer active:scale-[0.98]';
+          }
+          if (tabCreate) {
+            tabCreate.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white border border-transparent cursor-pointer active:scale-[0.98]';
+          }
+        } else {
+          createPanel.classList.remove('hidden');
+          createPanel.classList.add('flex');
+          openPanel.classList.add('hidden');
+          openPanel.classList.remove('flex');
+          if (tabCreate) {
+            tabCreate.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500/25 to-indigo-500/25 text-cyan-200 border border-cyan-400/40 shadow-sm cursor-pointer active:scale-[0.98]';
+          }
+          if (tabOpen) {
+            tabOpen.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white border border-transparent cursor-pointer active:scale-[0.98]';
+          }
+        }
+      }
+      window.switchLobbyTab = switchLobbyTab;
+
+      function focusCreateRoom() {
+        switchLobbyTab('create');
+        const btn = el('create-btn');
+        if (btn) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          btn.classList.add('ring-2', 'ring-cyan-400');
+          setTimeout(() => btn.classList.remove('ring-2', 'ring-cyan-400'), 1500);
+        }
+      }
+      window.focusCreateRoom = focusCreateRoom;
+
+      function updateOpenRoomsBadgeVisibility() {
+        const badge = el('open-rooms-badge');
+        const tabBadge = el('tab-rooms-count');
+        if (!badge) return;
+        if (!tabBadge) {
+          badge.classList.remove('hidden');
+          return;
+        }
+        const badgeMatch = (badge.textContent || '').match(/\d+/);
+        const tabMatch = (tabBadge.textContent || '').match(/\d+/);
+        const badgeNum = badgeMatch ? parseInt(badgeMatch[0], 10) : null;
+        const tabNum = tabMatch ? parseInt(tabMatch[0], 10) : null;
+
+        if (badgeNum !== null && tabNum !== null && badgeNum === tabNum) {
+          badge.classList.add('hidden');
+        } else {
+          badge.classList.remove('hidden');
+        }
+      }
+
+      function renderOpenRooms(openRooms) {
+        const container = el('open-rooms-list');
+        const badge = el('open-rooms-badge');
+        const tabBadge = el('tab-rooms-count');
+        const count = Array.isArray(openRooms) ? openRooms.length : 0;
+        const countText = `${count} ${count === 1 ? 'חדר זמין' : 'חדרים'}`;
+
+        if (badge) badge.textContent = countText;
+        if (tabBadge) tabBadge.textContent = count;
+        updateOpenRoomsBadgeVisibility();
+
+        if (!container) return;
+
+        if (!openRooms || openRooms.length === 0) {
+          container.innerHTML = `
+            <div class="py-6 px-4 rounded-2xl bg-slate-950/40 border border-dashed border-slate-800/80 flex flex-col items-center justify-center text-center gap-2.5 my-auto">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl select-none">
+                🃏
+              </div>
+              <div class="font-bold text-slate-200 text-xs sm:text-sm">אין כרגע שולחנות פתוחים שממתינים</div>
+              <p class="text-[11px] text-slate-400 max-w-xs leading-relaxed">היה הראשון לפתוח שולחן והזמן חברים להצטרף אליך לקרב!</p>
+              <button type="button" onclick="focusCreateRoom()" class="mt-1 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 hover:from-cyan-500/30 hover:to-indigo-500/30 text-cyan-200 border border-cyan-400/30 active:scale-[0.96] transition-all cursor-pointer">
+                ➕ פתח שולחן חדש עכשיו
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        openRooms.forEach(room => {
+          const safeHost = String(room.hostName || 'אנונימי').replace(/'/g, "\\'");
+          const lockBadge = room.hasPassword
+            ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25 text-[10px] font-bold" title="חדר מוגן בסיסמה">🔒 מוגן</span>`
+            : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 text-[10px] font-bold">🌐 פתוח</span>`;
+          const btnLabel = room.hasPassword ? 'הצטרף 🔒' : 'הצטרף ⚡';
+          html += `
+            <div class="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-slate-700/60 hover:bg-slate-950/90 transition-all duration-200 shadow-sm gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 text-indigo-300 font-bold flex items-center justify-center text-xs shrink-0 select-none shadow-inner">
+                  🎴
+                </div>
+                <div class="flex flex-col min-w-0 text-right">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-white font-bold text-xs sm:text-sm truncate">השולחן של ${room.hostName}</span>
+                    ${lockBadge}
+                  </div>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <button type="button" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-indigo-500/15 text-cyan-300 font-mono font-bold border border-indigo-500/20 text-[10px] select-all cursor-pointer hover:bg-indigo-500/25 active:scale-95 transition-transform" title="לחץ להעתקת קוד" onclick="navigator.clipboard.writeText('${room.roomId}').then(() => toast('הקוד ${room.roomId} הועתק!','info'))">
+                      <span>${room.roomId}</span>
+                      <span class="text-[9px] opacity-70">📋</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-slate-300 font-semibold text-xs font-sans tabular-nums px-2 py-1 rounded-lg bg-slate-900/80 border border-white/5">
+                  👥 ${room.playerCount}/${room.maxPlayers}
+                </span>
+                <button type="button" onclick="handleJoinRoom('${room.roomId}', ${!!room.hasPassword}, '${safeHost}')" class="px-3 sm:px-3.5 py-1.5 rounded-xl font-black text-xs bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white shadow-md shadow-emerald-950/40 hover:scale-[1.02] active:scale-[0.96] transition-transform duration-200 cursor-pointer">
+                  ${btnLabel}
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      }
+
+      function handleCopyCode() {
+        const codeText = el('waiting-code-display').textContent;
+        if (codeText && codeText !== '----') {
+          navigator.clipboard.writeText(codeText)
+            .then(() => toast('קוד החדר הועתק', 'info'))
+            .catch(() => toast('לא ניתן להעתיק את קוד החדר', 'warning'));
+        }
+      }
+
+      // ═══════════════════════════════════════════
+      //  IN-GAME GAMEPLAY ACTIONS
+      // ═══════════════════════════════════════════
+      function handleCardClick(src, idx) {
+        if (!G || G.winner) return;
+        const myInfo = G.players.find(p => p.isSelf);
+        if (!myInfo) return;
+
+        // SWAP PHASE
+        if (G.phase === 'swap') {
+          if (myInfo.ready) return; // Cannot swap after lock
+
+          if (src === 'hand') {
+            // Automatically place hand card in the first empty faceup slot if available
+            const firstEmptyIdx = myInfo.ts.findIndex(slot => slot.faceup === null);
+            if (firstEmptyIdx !== -1) {
+              socket.emit('swap-cards', { handIdx: idx, slotIdx: firstEmptyIdx });
+              Snd.play('swap');
+              swapSel = null;
+            } else {
+              // No empty slot available: fall back to selection for direct swapping
+              if (swapSel && swapSel.src === 'hand' && swapSel.idx === idx) {
+                swapSel = null;
+                Snd.play('click');
+              } else {
+                swapSel = { src: 'hand', idx };
+                Snd.play('click');
+              }
+            }
+          } else if (src === 'table') {
+            if (swapSel && swapSel.src === 'hand') {
+              // Move/Swap hand card to table slot
+              socket.emit('swap-cards', { handIdx: swapSel.idx, slotIdx: idx });
+              Snd.play('swap');
+              swapSel = null;
+            } else {
+              // No hand card selected, click table card to return it to hand
+              const slotCard = myInfo.ts[idx].faceup;
+              if (slotCard !== null) {
+                socket.emit('swap-cards', { handIdx: -1, slotIdx: idx });
+                Snd.play('swap');
+                swapSel = null;
+              }
+            }
+          }
+          render();
+          return;
+        }
+
+        // MAIN PLAY PHASE
+        if (G.phase !== 'play') return;
+        if (playPending) return;
+        
+        // Turn check & interjection check
+        const myIdx = G.players.findIndex(p => p.isSelf);
+        let canInteract = G.turnIdx === myIdx;
+
+        const currentSrc = getActivePlayerSource(myInfo);
+        let resolvedSrc = src;
+        if (src === 'table') {
+          resolvedSrc = currentSrc;
+        }
+
+        if (!canInteract) {
+          // Check if we can interject with a 4 on empty pile
+          if (G.discardCount === 0) {
+            let card = null;
+            if (resolvedSrc === 'hand') {
+              card = myInfo.hand[idx];
+            } else if (resolvedSrc === 'faceup') {
+              card = myInfo.ts[idx]?.faceup;
+            }
+            if (card && card.rank === 4 && currentSrc === resolvedSrc) {
+              canInteract = true;
+            }
+          }
+        }
+
+        if (!canInteract) {
+          toast('זה לא התור שלך', 'warning');
+          return;
+        }
+
+        if (currentSrc !== resolvedSrc) {
+          return; // Can only select/play cards from current source
+        }
+
+        if (resolvedSrc === 'hand' || resolvedSrc === 'faceup') {
+          const card = resolvedSrc === 'hand' ? myInfo.hand[idx] : myInfo.ts[idx]?.faceup;
+          if (!card) return;
+
+          // Playing a 4 on an empty pile outside your turn is an immediate interjection.
+          if (G.turnIdx !== myIdx && G.discardCount === 0 && card.rank === 4) {
+            if (interjectionPending) return;
+            interjectionPending = true;
+            playPending = true;
+            setTimeout(() => { playPending = false; }, 2000);
+            sel = [];
+            selSrc = null;
+            lastCardTap = { src: null, idx: null, time: 0 };
+            socket.emit('play-cards', { indices: [idx] });
+            Snd.play('click');
+            render();
+            return;
+          }
+
+          // Validate card playability on active turn
+          if (!isCardPlayable(card)) {
+            toast('אי אפשר לשחק את הקלף הזה על הערימה', 'warning');
+            Snd.play('error');
+            return;
+          }
+
+          const now = Date.now();
+          const isRepeatTap = (selSrc === resolvedSrc && sel.includes(idx)) ||
+                             (lastCardTap.src === resolvedSrc && lastCardTap.idx === idx && (now - lastCardTap.time) < 1200);
+
+          lastCardTap = { src: resolvedSrc, idx, time: now };
+
+          // Confirm and immediately play only on repeat tap / double tap
+          if (isRepeatTap) {
+            if (selSrc !== resolvedSrc) {
+              selSrc = resolvedSrc;
+              sel = [idx];
+            } else if (!sel.includes(idx)) {
+              sel.push(idx);
+            }
+            handlePlaySelected();
+            return;
+          }
+
+          // First tap: Select card (do not play on single click)
+          if (selSrc !== resolvedSrc) {
+            selSrc = resolvedSrc;
+            sel = [idx];
+          } else {
+            const firstSelectedCard = resolvedSrc === 'hand'
+              ? myInfo.hand[sel[0]]
+              : myInfo.ts[sel[0]]?.faceup;
+
+            if (firstSelectedCard && firstSelectedCard.rank === card.rank) {
+              if (!sel.includes(idx)) {
+                sel.push(idx);
+              }
+            } else {
+              sel = [idx];
+            }
+          }
+          Snd.play('click');
+        } else if (resolvedSrc === 'facedown') {
+          const slot = myInfo.ts[idx];
+          if (!slot || !slot.hasFacedown) return;
+          playPending = true;
+          setTimeout(() => { playPending = false; }, 2000);
+          sel = [];
+          selSrc = null;
+          lastCardTap = { src: null, idx: null, time: 0 };
+          socket.emit('play-cards', { indices: [idx] });
+          Snd.play('click');
+        }
+        render();
+      }
+
+      function handlePlaySelected() {
+        if (!socket || playPending) return;
+        const currentSel = sel.length ? [...sel] : (lastCardTap.idx !== null ? [lastCardTap.idx] : []);
+        if (!currentSel.length) return;
+        sel = [];
+        selSrc = null;
+        lastCardTap = { src: null, idx: null, time: 0 };
+        playPending = true;
+        setTimeout(() => { playPending = false; }, 2000);
+        Snd.play('click');
+        render();
+        socket.emit('play-cards', { indices: currentSel });
+      }
+
+      // Determine active player's source on the client side
+      function getActivePlayerSource(player) {
+        if (player.handCount > 0) return 'hand';
+        if (G.deckCount > 0) return 'hand';
+        if (player.ts.some(s => s.faceup !== null)) return 'faceup';
+        if (player.ts.some(s => s.hasFacedown)) return 'facedown';
+        return null;
+      }
+
+      function handlePickUp() {
+        if (!socket) return;
+        sel = [];
+        selSrc = null;
+        Snd.play('click');
+        render();
+        socket.emit('pick-up');
+      }
+
+      function handleLockReady() {
+        if (!socket) return;
+        const myInfo = G.players.find(p => p.isSelf);
+        if (!myInfo) return;
+        const placedCount = myInfo.ts.filter(s => s.faceup !== null).length;
+        if (placedCount !== 3) {
+          toast('עליך לבחור בדיוק 3 קלפים לשולחן לפני שתוכל להתחיל.', 'warning');
+          return;
+        }
+        socket.emit('ready');
+        swapSel = null;
+      }
+
+      function handleRematch() {
+        if (!socket) return;
+        socket.emit('rematch');
+        hideWinModal();
+      }
+
+      function isCardPlayable(card) {
+        if (!G) return false;
+        if (card.rank === 2 || card.rank === 3 || card.rank === 10) return true;
+        if (!G.discardTop) return true;
+        if (G.seven) return card.rank <= 7;
+        return card.rank >= G.discardTop.rank;
+      }
+
+      // ═══════════════════════════════════════════
+      //  CARD HTML RENDER GENERATORS
+      // ═══════════════════════════════════════════
+      function cBack(playable, isSelected, overlayText = '') {
+        let cls = 'card card-back';
+        if (playable) cls += ' card-play';
+        if (isSelected) cls += ' card-sel';
+        
+        let overlayHtml = '';
+        if (overlayText) {
+          overlayHtml = '<div class="absolute inset-0 flex items-center justify-center bg-black/40 rounded-[inherit] z-10 border border-amber-500/30 shadow-[0_0_8px_rgba(245,158,11,0.25)]">' +
+            '<span class="text-[11px] sm:text-lg font-black text-amber-400 drop-shadow-[0_1.5px_3px_rgba(0,0,0,0.9)] select-none">' + overlayText + '</span>' +
+          '</div>';
+        }
+        
+        return '<div class="' + cls + '">' + overlayHtml + '<div class="card-back-pat"></div></div>';
+      }
+
+      function cFace(c, isSelected, playable, isOnPile = false, isActionCard = true) {
+        const red = c.suit === 'hearts' || c.suit === 'diamonds';
+        let cls = 'card card-face ' + (red ? 'card-red' : 'card-black');
+        if (c.rank === 3 && isOnPile) cls += ' card-3';
+        if (isSelected) cls += ' card-sel';
+        if (playable) cls += ' card-play';
+        let badgeHtml = '';
+        if (isSelected && G && G.phase === 'play') {
+          if (isActionCard) {
+            badgeHtml = '<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-400 text-slate-950 font-black text-[9px] sm:text-[10px] px-2.5 py-0.5 rounded-full shadow-lg whitespace-nowrap z-40 pointer-events-none animate-pulse">הקש להורדה ⚡</div>';
+          } else {
+            badgeHtml = '<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-cyan-400 text-slate-950 font-black text-[11px] flex items-center justify-center shadow-lg border border-cyan-300 z-40 pointer-events-none">✓</div>';
+          }
+        }
+        return '<div class="' + cls + '">' + badgeHtml +
+          '<span class="c-tl">' + RD[c.rank] + '<br>' + SS[c.suit] + '</span>' +
+          '<span class="c-mid">' + SS[c.suit] + '</span>' +
+          '<span class="c-br">' + RD[c.rank] + '<br>' + SS[c.suit] + '</span></div>';
+      }
+
+      function cEmpty(showIndicator) {
+        if (showIndicator) {
+          return '<div class="card card-empty card-empty-active flex flex-col items-center justify-center p-1 text-center select-none">' +
+            '<span class="text-[9px] sm:text-[10px] text-slate-400 font-extrabold leading-tight">הקלף הבא</span>' +
+            '<span class="text-[8px] sm:text-[9px] text-slate-500 font-bold leading-tight">שתבחר מהיד</span>' +
+            '<span class="text-[9px] sm:text-[10px] text-cyan-400 font-extrabold leading-tight mt-0.5">יונח כאן</span>' +
+          '</div>';
+        }
+        return '<div class="card card-empty"></div>';
+      }
+
+      function renderSlot(slot, isSelf, i, src) {
+        const hasFacedown = slot.hasFacedown;
+        const faceup = slot.faceup; // card object or null
+
+        const myIdx = G.players.findIndex(p => p.isSelf);
+        const myTurn = G.turnIdx === myIdx;
+        let html = '';
+
+        const clickAttr = (isSelf && G.phase === 'swap') ? ' data-table-slot="' + i + '"' : '';
+
+        // Case 1: Swap phase
+        if (G.phase === 'swap') {
+          // Bottom layer: facedown card back (always visual, non-interactive)
+          html += '<div class="relative z-0 opacity-80">' + cBack(false) + '</div>';
+
+          // Top layer: faceup card or active indicator (interactive)
+          let topHtml = '';
+          if (faceup !== null) {
+            const playable = isSelf && !G.players[myIdx].ready;
+            const isSelected = isSelf && (swapSel && swapSel.src === 'table' && swapSel.idx === i);
+            topHtml = cFace(faceup, isSelected, playable);
+          } else {
+            let showIndicator = false;
+            if (isSelf) {
+              const myInfo = G.players.find(p => p.isSelf);
+              if (myInfo) {
+                const firstEmptyIdx = myInfo.ts.findIndex(s => s.faceup === null);
+                if (firstEmptyIdx === i) showIndicator = true;
+              }
+            }
+            topHtml = cEmpty(showIndicator);
+          }
+
+          const emptyAttr = (isSelf && faceup === null) ? ' data-empty-slot="' + i + '"' : clickAttr;
+          html += '<div class="absolute top-0 left-0 z-10 transform -translate-y-4 sm:-translate-y-6 pointer-events-auto"' + emptyAttr + '>' + topHtml + '</div>';
+        }
+        // Case 2: Play phase
+        else {
+          if (faceup !== null) {
+            // Bottom layer: facedown card back
+            if (hasFacedown) {
+              html += '<div class="relative z-0 opacity-60">' + cBack(false) + '</div>';
+            }
+            // Top layer: playable face-up card
+            const playable = isSelf && myTurn && src === 'faceup';
+            const isSelected = isSelf && (selSrc === 'faceup' && sel.includes(i));
+            const isActionCard = (sel.length <= 1) || (sel[sel.length - 1] === i);
+            const topClickAttr = isSelf ? ' data-table-slot="' + i + '"' : '';
+
+            html += '<div class="absolute top-0 left-0 z-10 transform -translate-y-4 sm:-translate-y-6"' + topClickAttr + '>' + cFace(faceup, isSelected, playable, false, isActionCard) + '</div>';
+          } else if (hasFacedown) {
+            // Only facedown card left: active & playable blindly
+            const playable = isSelf && myTurn && src === 'facedown';
+            const isSelected = isSelf && (selSrc === 'facedown' && sel.includes(i));
+            const baseClickAttr = isSelf ? ' data-table-slot="' + i + '"' : '';
+
+            html += '<div class="relative z-10"' + baseClickAttr + '>' + cBack(playable, isSelected) + '</div>';
+          } else {
+            // Fully empty
+            html += cEmpty(false);
+          }
+        }
+
+        return '<div class="tslot relative">' + html + '</div>';
+      }
+
+      // ═══════════════════════════════════════════
+      //  TOAST MESSAGE UTILITY
+      // ═══════════════════════════════════════════
+      function toast(msg, type) {
+        const container = el('toasts');
+        const t = document.createElement('div');
+        t.className = 'toast toast-' + (type || 'info');
+        t.textContent = msg;
+        container.appendChild(t);
+        setTimeout(() => {
+          t.classList.add('toast-out');
+          setTimeout(() => { t.remove(); }, 300);
+        }, 3200);
+      }
+
+      function triggerSkipAnimation() {
+        const discEl = el('disc-pile');
+        if (!discEl) return;
+        
+        // Remove any existing skip overlays first
+        const existing = discEl.querySelectorAll('.skip-overlay-wrap');
+        existing.forEach(e => e.remove());
+        
+        const overlay = document.createElement('div');
+        overlay.className = 'skip-overlay-wrap';
+        overlay.innerHTML = `
+          <div class="skip-ring"></div>
+          <div class="skip-icon-wrap">
+            <svg class="skip-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10" stroke="#f43f5e" stroke-width="2.5" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" stroke="#f43f5e" stroke-width="2.5" />
+            </svg>
+          </div>
+        `;
+        
+        discEl.appendChild(overlay);
+        
+        // Clean up the overlay after animation completes (950ms)
+        setTimeout(() => {
+          overlay.remove();
+        }, 950);
+      }
+
+      function spawnConfetti(container, isPoop = false) {
+        container.innerHTML = '';
+        const colors = ['#d4af37', '#22d3ee', '#34d399', '#f43f5e', '#a855f7', '#fb923c'];
+        for (let i = 0; i < 80; i++) {
+          const p = document.createElement('div');
+          p.className = 'confetti-p' + (isPoop ? ' poop' : '');
+          p.style.setProperty('--x', Math.random() * 100 + '%');
+          p.style.setProperty('--d', (Math.random() * 2 + 1.5) + 's');
+          if (isPoop) {
+            p.textContent = '💩';
+            const size = Math.floor(Math.random() * 8) + 12; // 12px to 20px
+            p.style.fontSize = size + 'px';
+          } else {
+            p.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+          }
+          p.style.animationDelay = (Math.random() * 1.5) + 's';
+          container.appendChild(p);
+        }
+      }
+
+      function showWinModal(winnersList) {
+        el('win-modal').classList.remove('hidden');
+        
+        // Find if I won (I am 1st) or finished earlier
+        const myRank = winnersList.indexOf(name) + 1; // 1-indexed rank
+        const isLoser = myRank === 0 || myRank === winnersList.length;
+
+        // Set crown or poop badge
+        if (isLoser) {
+          el('win-badge').textContent = '💩';
+        } else {
+          el('win-badge').textContent = '👑';
+        }
+
+        // Spawn confetti inside modal card (poop emojis for loser, normal confetti for winners)
+        let confContainer = el('win-confetti');
+        if (!confContainer) {
+          confContainer = document.createElement('div');
+          confContainer.id = 'win-confetti';
+          confContainer.className = 'confetti-container';
+          el('win-modal').firstElementChild.appendChild(confContainer);
+        }
+        spawnConfetti(confContainer, isLoser);
+        
+        if (myRank === 1) {
+          el('win-title').textContent = '🥇 ניצחת במקום הראשון!';
+        } else if (myRank > 1 && myRank < winnersList.length) {
+          el('win-title').textContent = `🥈 סיימת במקום ה-${myRank}!`;
+        } else {
+          el('win-title').textContent = '💩 הפסדת! יצאת שיטהד...';
+        }
+        
+        let rankHtml = '<div class="mt-4 flex flex-col gap-2.5 text-right font-semibold relative z-10">';
+        winnersList.forEach((wName, idx) => {
+          const isMe = wName === name;
+          let meStyle = 'text-slate-300 border-slate-800 bg-slate-950/40';
+          let medal = '💩';
+          let rankText = idx === winnersList.length - 1 ? 'מפסיד (שיטהד)' : `מקום ${idx + 1}`;
+          
+          if (idx === 0) {
+            medal = '🥇';
+            if (isMe) meStyle = 'text-yellow-400 font-extrabold border-yellow-500/40 bg-yellow-500/10 shadow-[0_0_15px_rgba(234,179,8,0.15)]';
+            else meStyle = 'text-yellow-500/90 border-yellow-500/20 bg-yellow-950/10';
+          } else if (idx === 1) {
+            medal = '🥈';
+            if (isMe) meStyle = 'text-cyan-400 font-extrabold border-cyan-500/40 bg-cyan-500/10 shadow-[0_0_15px_rgba(34,211,238,0.15)]';
+            else meStyle = 'text-slate-300 border-slate-700 bg-slate-800/30';
+          } else if (idx === 2) {
+            medal = '🥉';
+            if (isMe) meStyle = 'text-amber-500 font-extrabold border-amber-600/40 bg-amber-600/10 shadow-[0_0_15px_rgba(245,158,11,0.15)]';
+            else meStyle = 'text-amber-600/90 border-amber-900/20 bg-amber-950/10';
+          } else {
+            if (isMe) meStyle = 'text-rose-400 font-extrabold border-rose-500/40 bg-rose-500/10';
+          }
+          
+          rankHtml += `
+            <div class="flex items-center justify-between px-4 py-2 border rounded-xl backdrop-blur-sm transition duration-300 ${meStyle}">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">${medal}</span>
+                <span>${wName}</span>
+              </div>
+              <span class="text-xs opacity-75 font-normal">${rankText}</span>
+            </div>
+          `;
+        });
+        rankHtml += '</div>';
+        
+        el('win-sub').innerHTML = rankHtml;
+      }
+
+      function getOpponentSeatClass(displayIdx, totalOpponents) {
+        if (totalOpponents === 1) return 'seat-top';
+        if (totalOpponents === 2) return displayIdx === 0 ? 'seat-upper-right' : 'seat-upper-left';
+        return ['seat-right', 'seat-top', 'seat-left'][displayIdx] || 'seat-top';
+      }
+
+      function getOpponentHandLimit() {
+        const w = window.innerWidth;
+        if (w <= 640) return 5;
+        if (w < 800) return 4;
+        if (w < 970) return 5;
+        return 6;
+      }
+
+      function renderOpponent(player, idx, isTurn, seatClass) {
+        const limit = getOpponentHandLimit();
+        let handHtml = '';
+        if (player.handCount > limit) {
+          const showCount = limit;
+          const extraCount = player.handCount - limit + 1;
+          for (let i = 0; i < showCount - 1; i++) {
+            handHtml += '<div>' + cBack(false) + '</div>';
+          }
+          handHtml += '<div>' + cBack(false, false, '+' + extraCount) + '</div>';
+        } else {
+          for (let i = 0; i < player.handCount; i++) {
+            handHtml += '<div>' + cBack(false) + '</div>';
+          }
+        }
+
+        let tableHtml = '';
+        for (let i = 0; i < 3; i++) {
+          tableHtml += renderSlot(player.ts[i], false, i, null);
+        }
+
+        const readyBadge = G.phase === 'swap' && player.ready
+          ? '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-indigo-500/20 text-indigo-400 border border-indigo-500/10">מוכן</span>'
+          : '';
+        const finishedBadge = player.finished
+          ? '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-500/20 text-emerald-400 border border-emerald-500/10">👑 סיים</span>'
+          : '';
+        const turnBadge = G.phase === 'play' && isTurn
+          ? '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-500/20 text-rose-400 border border-rose-500/10"><span class="badge-dot bg-rose-400"></span>בתור</span>'
+          : '';
+
+        // Voice status badge for opponent
+        let voiceBadge = '';
+        let isOpponentSpeaking = false;
+        const vUser = (player.id && VoiceChat.voiceUsers.get(player.id)) ||
+          Array.from(VoiceChat.voiceUsers.values()).find(u => u.name === player.name);
+
+        if (vUser) {
+          if (vUser.isSpeaking && !vUser.isMuted) {
+            isOpponentSpeaking = true;
+            voiceBadge = '<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px]" title="מדבר/ת">' +
+              '<span class="voice-bar-anim"></span><span class="voice-bar-anim"></span><span class="voice-bar-anim"></span>' +
+              '</span>';
+          } else if (vUser.isMuted) {
+            voiceBadge = '<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-400 text-[10px]" title="מושתק/ת">🔇</span>';
+          } else {
+            voiceBadge = '<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-[10px]" title="בצ\'אט קולי">🎙️</span>';
+          }
+        }
+
+        const botMark = player.isBot ? 'מחשב' : 'שחקן';
+        let zoneClass = 'game-zone table-seat ' + seatClass + (G.phase === 'play' && isTurn ? ' zone-glow-rose' : '');
+        if (isOpponentSpeaking) {
+          zoneClass += ' voice-speaking-glow';
+        }
+
+        return '<div class="' + zoneClass + '">' +
+          '<div class="flex items-center justify-between mb-2">' +
+            '<span class="text-sm font-semibold text-slate-300 flex items-center gap-1.5">' + player.name + ' · ' + botMark + ' ' + voiceBadge + '</span>' +
+            '<div class="flex gap-1.5 items-center">' + readyBadge + finishedBadge + turnBadge + '</div>' +
+          '</div>' +
+          '<div class="flex justify-center hand-fan mb-3 min-h-[50px]">' + handHtml + '</div>' +
+          '<div class="flex justify-center gap-4 sm:gap-5">' + tableHtml + '</div>' +
+        '</div>';
+      }
+
+      function hideWinModal() {
+        el('win-modal').classList.add('hidden');
+      }
+
+      // ═══════════════════════════════════════════
+      //  RENDER INTERFACE STATE
+      // ═══════════════════════════════════════════
+      function render() {
+        updateRulesBtnVisibility();
+        if (!G) return;
+
+        const myIdx = G.players.findIndex(p => p.isSelf);
+        const myInfo = G.players[myIdx];
+        const opponents = G.players
+          .map((player, idx) => ({ player, idx }))
+          .filter(item => !item.player.isSelf);
+
+        const myTurn = G.turnIdx === myIdx;
+
+        // Toggle phase notifications
+        el('swap-notification').classList.toggle('hidden', G.phase !== 'swap');
+        el('play-notification').classList.toggle('hidden', G.phase !== 'play');
+
+        el('opponents-wrap').innerHTML = opponents
+          .map(({ player, idx }, displayIdx) => renderOpponent(player, idx, G.turnIdx === idx, getOpponentSeatClass(displayIdx, opponents.length)))
+          .join('');
+
+        // --- Center Zone Draw / Discard ---
+        const drawEl = el('draw-pile');
+        if (G.deckCount > 0) {
+          const n = Math.min(G.deckCount, 3);
+          let drawHtml = '<div class="pile-stack">';
+          for (let i = 0; i < n; i++) {
+            drawHtml += '<div class="pile-layer" style="top:' + (i * 2) + 'px;left:' + i + 'px">' + cBack(false) + '</div>';
+          }
+          drawHtml += '</div>';
+          drawEl.innerHTML = drawHtml;
+        } else {
+          drawEl.innerHTML = '<div class="pile-stack">' + cEmpty() + '</div>';
+        }
+        el('draw-cnt').textContent = G.deckCount;
+
+        const discEl = el('disc-pile');
+        if (G.discardCount > 0) {
+          const show = Math.min(G.discardCount, 3);
+          let discHtml = '<div class="pile-stack">';
+          const start = G.discardCount - show;
+          for (let i = start; i < G.discardCount; i++) {
+            const offset = i - start;
+            const card = G.discardHistory[offset];
+            
+            // Deterministic organic stack offsets to mimic real cards
+            let rot = Math.sin(i * 12.34) * 8; // -8 to 8 degrees rotation
+            let shiftX = Math.cos(i * 5.67) * 4; // -4 to 4 px shift X
+            let shiftY = Math.sin(i * 8.91) * 3; // -3 to 3 px shift Y
+            
+            // If this card is directly underneath a transparent card (rank 3), make it peek out to the top-left!
+            const isUnderThree = (offset + 1 < G.discardHistory.length && G.discardHistory[offset + 1].rank === 3);
+            if (isUnderThree) {
+              shiftX -= 22;
+              shiftY -= 10;
+              rot -= 6;
+            }
+            
+            let style = 'top:' + (offset * 2 + shiftY) + 'px;left:' + (offset + shiftX) + 'px;transform:rotate(' + rot + 'deg)';
+            
+            discHtml += '<div class="pile-layer" style="' + style + '">' + cFace(card, false, false, true) + '</div>';
+          }
+          discHtml += '</div>';
+          discEl.innerHTML = discHtml;
+        } else {
+          discEl.innerHTML = '<div class="pile-stack">' + cEmpty() + '</div>';
+        }
+        el('disc-cnt').textContent = G.discardCount;
+
+        // Seven card restrict warning banner
+        el('seven-warn').classList.toggle('hidden', !G.seven);
+
+        // Turn instruction text
+        let message = '';
+        if (G.phase === 'swap') {
+          message = myInfo.ready ? 'מחכים לשאר השחקנים...' : 'בחר קלף מהיד וקלף גלוי מהשולחן כדי להחליף ביניהם';
+        } else if (G.phase === 'over') {
+          message = '🏆 המשחק הסתיים! ראה את טבלת הדירוג.';
+          showWinModal(G.winners || []);
+          
+          if (!winSoundPlayed) {
+            winSoundPlayed = true;
+            const myRank = G.winners.indexOf(name) + 1;
+            if (myRank > 0 && myRank < G.winners.length) {
+              Snd.play('victory');
+            } else {
+              Snd.play('defeat');
+            }
+          }
+        } else if (myTurn) {
+          const activeSrc = getActivePlayerSource(myInfo);
+          if (sel.length > 0) {
+            message = sel.length === 1
+              ? 'קלף נבחר! לחץ עליו שוב או על כפתור ההורדה כדי לשחק ⚡'
+              : `נבחרו ${sel.length} קלפים! לחץ עליהם שוב או על כפתור ההורדה כדי לשחק ⚡`;
+          } else if (activeSrc === 'faceup') {
+            message = 'בחר קלף אחד או יותר מאותו מספר ולחץ על כפתור ההורדה 🃏';
+          } else if (activeSrc === 'facedown') {
+            message = 'התור שלך! לחץ על קלף מוסתר מהשולחן באופן עיוור 💥 (נסה את מזלך!)';
+          } else {
+            const hasLegalPlay = myInfo.hand.some(c => isCardPlayable(c));
+            if (!hasLegalPlay && G.discardCount > 0) {
+              message = 'אין קלף חוקי ביד. קח את הערימה 📥';
+            } else {
+              message = 'בחר קלף אחד או יותר מאותו מספר ולחץ על כפתור ההורדה 🃏';
+            }
+          }
+        } else {
+          const current = G.players[G.turnIdx];
+          message = `מחכים למהלך של ${current ? current.name : 'השחקן הבא'}...`;
+        }
+        el('game-msg').textContent = message;
+
+        // --- You / Player Zone ---
+        el('player-name-display').textContent = `${myInfo.name} · אתה`;
+        el('player-ready-badge').classList.toggle('hidden', G.phase !== 'swap' || !myInfo.ready);
+        el('player-finished-badge').classList.toggle('hidden', !myInfo.finished);
+        el('human-badge').classList.toggle('hidden', G.phase !== 'play' || !myTurn);
+
+        const myActiveSrc = getActivePlayerSource(myInfo);
+
+        // Render your table slots
+        let myTableHtml = '';
+        for (let i = 0; i < 3; i++) {
+          myTableHtml += renderSlot(myInfo.ts[i], true, i, myActiveSrc);
+        }
+        el('human-table').innerHTML = myTableHtml;
+
+        // Render hand cards
+        const isHandPlayable = (G.phase === 'play' && myTurn && myActiveSrc === 'hand') || 
+                               (G.phase === 'swap' && !myInfo.ready) ||
+                               (G.phase === 'play' && !myTurn && G.discardCount === 0);
+        let myHandHtml = '';
+        for (let i = 0; i < myInfo.hand.length; i++) {
+          const c = myInfo.hand[i];
+          const isSelected = (selSrc === 'hand' && sel.includes(i)) ||
+                            (swapSel && swapSel.src === 'hand' && swapSel.idx === i);
+          const isPlayable = G.phase === 'swap' 
+            ? isHandPlayable 
+            : (myTurn ? (isHandPlayable && isCardPlayable(c)) : (isHandPlayable && c.rank === 4));
+          const wrapperClass = isSelected ? 'relative z-30' : 'relative';
+          const isActionCard = (sel.length <= 1) || (sel[sel.length - 1] === i);
+          myHandHtml += '<div data-hand="' + i + '" class="' + wrapperClass + '">' + cFace(c, isSelected, isPlayable, false, isActionCard) + '</div>';
+        }
+        el('human-hand').innerHTML = '<div class="hand-inner">' + myHandHtml + '</div>';
+
+        // --- Controls Button States ---
+        const playBtn = el('play-btn');
+        const selectedCard = sel.length
+          ? (selSrc === 'hand' ? myInfo.hand[sel[0]] : myInfo.ts[sel[0]]?.faceup)
+          : null;
+        const canInterjectWithSelection = !myTurn && G.discardCount === 0 && selectedCard?.rank === 4;
+        const canShowPlayButton = G.phase === 'play' && myActiveSrc !== 'facedown' && (myTurn || canInterjectWithSelection);
+        playBtn.classList.toggle('hidden', !canShowPlayButton);
+        playBtn.disabled = !sel.length || (!myTurn && !canInterjectWithSelection);
+        playBtn.textContent = sel.length === 0
+          ? 'בחר קלפים'
+          : sel.length === 1
+            ? 'הורד קלף ⚡'
+            : `הורד ${sel.length} קלפים ⚡`;
+        playBtn.classList.toggle('btn-cyan-glow', sel.length > 0);
+
+        el('pick-btn').classList.toggle('hidden', G.phase !== 'play');
+        const hasLegalPlay = myActiveSrc === 'hand' 
+          ? myInfo.hand.some(c => isCardPlayable(c))
+          : myInfo.ts.some(s => s.faceup && isCardPlayable(s.faceup));
+        const canPick = myTurn && !hasLegalPlay && G.discardCount > 0;
+        
+        el('pick-btn').disabled = !myTurn || !G.discardCount;
+        el('pick-btn').classList.toggle('btn-glow', canPick);
+
+        const placedCount = myInfo.ts.filter(s => s.faceup !== null).length;
+        const btn = el('start-btn');
+        const isHidden = G.phase !== 'swap';
+        btn.classList.toggle('hidden', isHidden);
+        
+        const baseClass = "px-6 py-2 rounded-xl font-bold text-sm transition duration-200 shadow-lg";
+        if (placedCount < 3) {
+          btn.disabled = true;
+          btn.textContent = `בחר עוד ${3 - placedCount} קלפים לשולחן 🃏`;
+          btn.className = `${baseClass} bg-zinc-800/80 text-zinc-500 border border-zinc-700/50 cursor-not-allowed ${isHidden ? 'hidden' : ''}`;
+        } else {
+          btn.disabled = myInfo.ready;
+          if (myInfo.ready) {
+            btn.textContent = 'מחכים לשחקנים... ⌛';
+            btn.className = `${baseClass} bg-zinc-800 text-zinc-500 border border-zinc-700 cursor-not-allowed ${isHidden ? 'hidden' : ''}`;
+          } else {
+            btn.textContent = 'סיימתי לבחור, בוא נתחיל! 🎮';
+            btn.className = `${baseClass} bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-white hover:scale-105 cursor-pointer ${isHidden ? 'hidden' : ''}`;
+          }
+        }
+
+        el('human-zone').classList.toggle('zone-glow', G.phase === 'play' && myTurn);
+
+        // Update tutorial guide
+        updateTutorialGuide();
+        VoiceChat.updateUI();
+      }
+
+      function updateMuteUI() {
+        const on = el('sound-icon-on');
+        const off = el('sound-icon-off');
+        if (Snd.muted) {
+          on.classList.add('hidden');
+          off.classList.remove('hidden');
+        } else {
+          on.classList.remove('hidden');
+          off.classList.add('hidden');
+        }
+      }
+
+      // ═══════════════════════════════════════════
+      //  PWA & GAME INSTALLATION LOGIC
+      // ═══════════════════════════════════════════
+      let deferredInstallPrompt = null;
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/shithead/sw.js', { scope: '/shithead/' }).then((reg) => {
+            reg.update().catch(() => {});
+          }).catch(() => {});
+        });
+
+        let isRefreshingSW = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (isRefreshingSW) return;
+          isRefreshingSW = true;
+          window.location.reload();
+        });
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallUI();
+        if (typeof showToast === 'function') {
+          showToast('🎉 המשחק הותקן בהצלחה במסך הבית!');
+        }
+      });
+
+      function updateInstallUI() {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+        const installBtn = el('install-app-btn');
+        const lobbyInstallBtn = el('lobby-install-btn');
+        const lobbyInstallText = el('lobby-install-text');
+
+        if (isStandalone) {
+          if (installBtn) installBtn.classList.add('hidden');
+          if (lobbyInstallText) lobbyInstallText.textContent = '✓ המשחק מותקן במכשיר';
+          if (lobbyInstallBtn) {
+            lobbyInstallBtn.classList.remove('from-emerald-600/90', 'via-teal-600/90', 'to-cyan-600/90');
+            lobbyInstallBtn.classList.add('bg-slate-800/80', 'text-slate-300', 'border-slate-700/60');
+          }
+        }
+      }
+
+      async function triggerInstallApp() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            updateInstallUI();
+          }
+        } else {
+          el('install-modal').classList.remove('hidden');
+          Snd.play('click');
+        }
+      }
+
+      // ═══════════════════════════════════════════
+      //  UI INTERACTION INITIALIZATION
+      // ═══════════════════════════════════════════
+      function setup() {
+        // Install Game triggers
+        const installBtn = el('install-app-btn');
+        if (installBtn) installBtn.addEventListener('click', triggerInstallApp);
+        const lobbyInstallBtn = el('lobby-install-btn');
+        if (lobbyInstallBtn) lobbyInstallBtn.addEventListener('click', triggerInstallApp);
+
+        const closeInstallBtn = el('close-install-btn');
+        if (closeInstallBtn) {
+          closeInstallBtn.addEventListener('click', function () {
+            el('install-modal').classList.add('hidden');
+            Snd.play('click');
+          });
+        }
+        const installModalCloseBtn = el('install-modal-close-btn');
+        if (installModalCloseBtn) {
+          installModalCloseBtn.addEventListener('click', function () {
+            el('install-modal').classList.add('hidden');
+            Snd.play('click');
+          });
+        }
+        const installModal = el('install-modal');
+        if (installModal) {
+          installModal.addEventListener('click', function (e) {
+            if (e.target === this) {
+              this.classList.add('hidden');
+              Snd.play('click');
+            }
+          });
+        }
+
+        // Mute button trigger
+        el('mute-btn').addEventListener('click', function () {
+          Snd.muted = !Snd.muted;
+          localStorage.setItem('shithead_sound_muted', Snd.muted ? '1' : '0');
+          updateMuteUI();
+          Snd.play('click');
+        });
+
+        // Lobby view listeners
+        const playerNameInput = el('player-name');
+        const clearPlayerNameBtn = el('clear-player-name-btn');
+
+        function updatePlayerNameClearBtn() {
+          if (!playerNameInput || !clearPlayerNameBtn) return;
+          const hasText = Boolean(playerNameInput.value && playerNameInput.value.length > 0);
+          clearPlayerNameBtn.style.display = hasText ? 'inline-flex' : 'none';
+        }
+
+        if (playerNameInput) {
+          playerNameInput.addEventListener('input', function () {
+            updatePlayerNameClearBtn();
+            localStorage.setItem('shithead_player_name', this.value.trim());
+          });
+        }
+
+        if (clearPlayerNameBtn) {
+          clearPlayerNameBtn.addEventListener('click', function () {
+            if (playerNameInput) {
+              playerNameInput.value = '';
+              playerNameInput.focus();
+            }
+            localStorage.removeItem('shithead_player_name');
+            updatePlayerNameClearBtn();
+            Snd.play('click');
+          });
+        }
+
+        el('random-name-btn').addEventListener('click', function () {
+          const nicknames = [
+            'כריש קלפים', 'אלוף השיטהד', 'קוסם הערימה', 'ג\'וקר טקטי', 'נסיך הקופה', 
+            'שועל שולחנות', 'שורף הערימות', 'הלוחש לקלפים', 'מאסטר הבלוף', 'קיסר הג\'וקר', 
+            'השחקן העיוור', 'מלך השיטהד', 'פנתר הקזינו', 'טקטיקן ברק', 'קפטן קלפים', 
+            'רב-מג שיטהד', 'קוסם הטארוט', 'כריש הבלופים', 'פוקר פייס', 'השורף הזריז',
+            'אביר השיטהד', 'לורד הקלפים', 'הרוח של הלוח', 'הקוסם העיוור', 'שועל הקופות'
+          ];
+          const randomIdx = Math.floor(Math.random() * nicknames.length);
+          const randomName = nicknames[randomIdx];
+          el('player-name').value = randomName;
+          localStorage.setItem('shithead_player_name', randomName);
+          updatePlayerNameClearBtn();
+          Snd.play('click');
+        });
+
+        const savedName = localStorage.getItem('shithead_player_name');
+        if (savedName) {
+          el('player-name').value = savedName;
+        }
+        updatePlayerNameClearBtn();
+
+        el('create-btn').addEventListener('click', handleCreate);
+        el('join-btn').addEventListener('click', handleJoin);
+        el('waiting-code-display').addEventListener('click', handleCopyCode);
+        el('waiting-back-btn').addEventListener('click', resetToLobby);
+
+        const tabOpenRooms = el('tab-open-rooms');
+        if (tabOpenRooms) {
+          tabOpenRooms.addEventListener('click', function () {
+            switchLobbyTab('open');
+            Snd.play('click');
+          });
+        }
+        const tabCreateRoom = el('tab-create-room');
+        if (tabCreateRoom) {
+          tabCreateRoom.addEventListener('click', function () {
+            switchLobbyTab('create');
+            Snd.play('click');
+          });
+        }
+
+        // In-game board click events
+        el('human-hand').addEventListener('click', function (e) {
+          e.stopPropagation();
+          const w = e.target.closest('[data-hand]');
+          if (!w) return;
+          const idx = parseInt(w.dataset.hand);
+          handleCardClick('hand', idx);
+        });
+
+        el('human-table').addEventListener('click', function (e) {
+          e.stopPropagation();
+          const slot = e.target.closest('[data-table-slot]');
+          if (slot) {
+            const idx = parseInt(slot.dataset.tableSlot);
+            handleCardClick('table', idx);
+            return;
+          }
+          const emptySlot = e.target.closest('[data-empty-slot]');
+          if (emptySlot) {
+            const idx = parseInt(emptySlot.dataset.emptySlot);
+            handleCardClick('table', idx);
+            return;
+          }
+        });
+
+        // Controller actions
+        el('play-btn').addEventListener('click', handlePlaySelected);
+        el('pick-btn').addEventListener('click', handlePickUp);
+        el('start-btn').addEventListener('click', handleLockReady);
+        el('lobby-btn').addEventListener('click', resetToLobby);
+        
+        // Modal rematch listeners
+        el('rematch-btn').addEventListener('click', handleRematch);
+        el('win-lobby-btn').addEventListener('click', resetToLobby);
+
+        // Voice Chat event listeners
+        const joinVoiceHandler = () => VoiceChat.join();
+        const micToggleHandler = () => VoiceChat.toggleMute();
+        const leaveVoiceHandler = () => VoiceChat.leave();
+
+        const waitVoiceJoinBtn = el('waiting-voice-join-btn');
+        if (waitVoiceJoinBtn) waitVoiceJoinBtn.addEventListener('click', joinVoiceHandler);
+
+        const gameVoiceJoinBtn = el('game-voice-join-btn');
+        if (gameVoiceJoinBtn) gameVoiceJoinBtn.addEventListener('click', joinVoiceHandler);
+
+        const waitVoiceMicBtn = el('waiting-voice-mic-btn');
+        if (waitVoiceMicBtn) waitVoiceMicBtn.addEventListener('click', micToggleHandler);
+
+        const gameVoiceMicBtn = el('game-voice-mic-btn');
+        if (gameVoiceMicBtn) gameVoiceMicBtn.addEventListener('click', micToggleHandler);
+
+        const waitVoiceLeaveBtn = el('waiting-voice-leave-btn');
+        if (waitVoiceLeaveBtn) waitVoiceLeaveBtn.addEventListener('click', leaveVoiceHandler);
+
+        const gameVoiceLeaveBtn = el('game-voice-leave-btn');
+        if (gameVoiceLeaveBtn) gameVoiceLeaveBtn.addEventListener('click', leaveVoiceHandler);
+
+        window.addEventListener('beforeunload', () => {
+          VoiceChat.leave();
+        });
+
+        // Rules Modal triggers
+        el('rules-btn').addEventListener('click', function () {
+          el('rules-modal').classList.remove('hidden');
+          Snd.play('click');
+        });
+        const inGameRulesBtn = el('in-game-rules-btn');
+        if (inGameRulesBtn) {
+          inGameRulesBtn.addEventListener('click', function () {
+            el('rules-modal').classList.remove('hidden');
+            Snd.play('click');
+          });
+        }
+        el('close-rules-btn').addEventListener('click', function () {
+          el('rules-modal').classList.add('hidden');
+          Snd.play('click');
+        });
+        el('rules-understand-btn').addEventListener('click', function () {
+          el('rules-modal').classList.add('hidden');
+          Snd.play('click');
+        });
+        el('rules-modal').addEventListener('click', function (e) {
+          if (e.target === this) {
+            this.classList.add('hidden');
+            Snd.play('click');
+          }
+        });
+
+        // Tutorial & Mode Event Listeners
+        const roomPassWrap = el('room-password-wrap');
+        const roomPassInput = el('room-password');
+        const roomPassStatus = el('room-password-status');
+        const toggleRoomPassBtn = el('toggle-room-password-btn');
+
+        function updatePasswordStatusUI() {
+          if (!roomPassInput || !roomPassStatus) return;
+          const hasPass = roomPassInput.value.trim().length > 0;
+          if (hasPass) {
+            roomPassStatus.textContent = 'מוגן בסיסמה 🔒';
+            roomPassStatus.className = 'text-[10px] font-bold text-amber-400';
+          } else {
+            roomPassStatus.textContent = 'פתוח לכולם 🌐';
+            roomPassStatus.className = 'text-[10px] font-semibold text-slate-400';
+          }
+        }
+
+        function syncModeUI() {
+          const modeVal = el('game-mode').value;
+          const pc = el('player-count');
+          if (modeVal === 'tutorial') {
+            pc.value = '2';
+            pc.disabled = true;
+            pc.classList.add('opacity-50', 'cursor-not-allowed');
+          } else {
+            pc.disabled = false;
+            pc.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+          if (roomPassWrap) {
+            roomPassWrap.classList.toggle('hidden', modeVal !== 'online');
+          }
+          if (modeVal !== 'online' && roomPassInput) {
+            roomPassInput.value = '';
+            updatePasswordStatusUI();
+          }
+        }
+
+        if (roomPassInput) {
+          roomPassInput.addEventListener('input', function () {
+            updatePasswordStatusUI();
+          });
+        }
+
+        if (toggleRoomPassBtn && roomPassInput) {
+          toggleRoomPassBtn.addEventListener('click', function () {
+            const isHidden = roomPassInput.type === 'password';
+            roomPassInput.type = isHidden ? 'text' : 'password';
+            this.textContent = isHidden ? '🙈' : '👁️';
+            Snd.play('click');
+          });
+        }
+
+        const roomCodeInput = el('room-code');
+        if (roomCodeInput) {
+          roomCodeInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleJoin();
+            }
+          });
+        }
+
+        // Password Modal Listeners
+        const passModalForm = el('password-modal-form');
+        if (passModalForm) {
+          passModalForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!pendingJoinRoomId) return;
+            const passInput = el('join-room-password');
+            const errEl = el('password-modal-error');
+            const pwd = passInput ? passInput.value.trim() : '';
+            if (!pwd) {
+              if (errEl) {
+                errEl.textContent = 'נא להזין את סיסמת החדר.';
+                errEl.classList.remove('hidden');
+              }
+              Snd.play('error');
+              return;
+            }
+            if (errEl) errEl.classList.add('hidden');
+            Snd.play('click');
+            connectSocket();
+            socket.emit('join-room', {
+              name,
+              roomId: pendingJoinRoomId,
+              password: pwd
+            });
+          });
+        }
+
+        const joinRoomPassInput = el('join-room-password');
+        if (joinRoomPassInput) {
+          joinRoomPassInput.addEventListener('input', function () {
+            const errEl = el('password-modal-error');
+            if (errEl) errEl.classList.add('hidden');
+          });
+        }
+
+        const closePassModalBtn = el('close-password-modal-btn');
+        if (closePassModalBtn) {
+          closePassModalBtn.addEventListener('click', function () {
+            hidePasswordModal();
+            Snd.play('click');
+          });
+        }
+
+        const cancelPassBtn = el('cancel-password-btn');
+        if (cancelPassBtn) {
+          cancelPassBtn.addEventListener('click', function () {
+            hidePasswordModal();
+            Snd.play('click');
+          });
+        }
+
+        const passModal = el('password-modal');
+        if (passModal) {
+          passModal.addEventListener('click', function (e) {
+            if (e.target === this) {
+              hidePasswordModal();
+              Snd.play('click');
+            }
+          });
+        }
+
+        el('game-mode').addEventListener('change', syncModeUI);
+        syncModeUI();
+
+        el('close-tutorial-btn').addEventListener('click', function () {
+          el('tutorial-guide').classList.add('hidden');
+          el('tutorial-toggle-btn').classList.remove('hidden');
+          Snd.play('click');
+        });
+
+        el('tutorial-toggle-btn').addEventListener('click', function () {
+          el('tutorial-guide').classList.remove('hidden');
+          el('tutorial-toggle-btn').classList.add('hidden');
+          Snd.play('click');
+        });
+
+        el('tutorial-next-btn').addEventListener('click', function () {
+          el('tutorial-guide').classList.add('hidden');
+          el('tutorial-toggle-btn').classList.remove('hidden');
+          Snd.play('click');
+        });
+      }
+
+      // ═══════════════════════════════════════════
+      //  TUTORIAL LOGIC
+      // ═══════════════════════════════════════════
+      function updateTutorialGuide() {
+        const guideEl = el('tutorial-guide');
+        const toggleEl = el('tutorial-toggle-btn');
+        if (!G || G.mode !== 'tutorial') {
+          guideEl.classList.add('hidden');
+          toggleEl.classList.add('hidden');
+          clearTutorialHighlights();
+          currentTutorialStep = -1;
+          return;
+        }
+
+        clearTutorialHighlights();
+
+        const myIdx = G.players.findIndex(p => p.isSelf);
+        const myInfo = G.players[myIdx];
+        const myTurn = G.turnIdx === myIdx;
+
+        let step = 0;
+        let title = '🎓 מדריך למידה (Tutorial)';
+        let text = '';
+        let stepText = '';
+        let highlights = [];
+        let coachTip = '';
+
+        function getCardStrength(card) {
+          if (card.rank === 10) return 100;
+          if (card.rank === 2) return 95;
+          if (card.rank === 3) return 90;
+          if (card.rank === 14) return 85; // A
+          if (card.rank === 13) return 80; // K
+          if (card.rank === 12) return 75; // Q
+          if (card.rank === 11) return 70; // J
+          return card.rank * 5;
+        }
+
+        if (G.phase === 'swap') {
+          if (!myInfo.ready) {
+            step = 1;
+            title = '🎓 שלב 1: החלפה ובחירה';
+            text = `ברוך הבא לשיטהד! 🃏<br><br>
+              המשחק מתחיל כאשר מונחים לפניך שלושה קלפים מוסתרים (הפוכים) על השולחן, ובידך ישנם שישה קלפים.<br><br>
+              עליך לבחור את <b>3 הקלפים החזקים ביותר שבידך</b> ולהניח אותם כקלפים גלויים על השולחן (מעל הקלפים ההפוכים).<br><br>
+              💡 <b>טיפ:</b> קלפים חזקים הם קלפים בעלי ערך גבוה (A, K, Q) או קלפי כוח מיוחדים (2, 3, 10).<br><br>
+              לחץ על קלף מהיד שלך ולאחר מכן על מיקום גלוי פנוי בשולחן כדי להניח אותו שם. בסיום לחץ על הכפתור הירוק: <b>'סיימתי לבחור, בוא נתחיל!'</b>.`;
+            stepText = 'שלב 1 מתוך 6';
+            highlights = ['#human-hand .hand-inner', '#human-table', '#start-btn'];
+
+            const placedCount = myInfo.ts.filter(s => s.faceup !== null).length;
+            if (placedCount === 0) {
+              const sortedHand = [...myInfo.hand].sort((a, b) => getCardStrength(b) - getCardStrength(a));
+              const top3 = sortedHand.slice(0, 3);
+              const cardsHtml = top3.map(c => cFace(c, false, false)).join('');
+              coachTip = `<span>💡 <b>עוזר המאסטר:</b> כדאי לך לבחור את 3 הקלפים הכי חזקים שלך ולהעלות אותם לשולחן:</span>
+                          <div class="coach-cards-row">${cardsHtml}</div>`;
+            } else if (placedCount < 3) {
+              coachTip = `💡 <b>עוזר המאסטר:</b> המשך להעביר קלפים חזקים מהיד לשולחן (נשאר להניח עוד ${3 - placedCount} קלפים).`;
+            } else {
+              coachTip = `💡 <b>עוזר המאסטר:</b> הקלפים מוכנים! לחץ על כפתור <b>'סיימתי לבחור, בוא נתחיל!'</b> הירוק כדי לפתוח את המשחק.`;
+            }
+          } else {
+            step = 2;
+            title = '⏳ ממתינים ליריב';
+            text = `נעלת את בחירת הקלפים שלך בהצלחה! 🔒<br><br>
+              כעת אנו ממתינים שהמחשב יסיים לבחור את קלפיו. המשחק יתחיל מיד לאחר מכן.`;
+            stepText = 'שלב 1 מתוך 6';
+            coachTip = `💡 <b>עוזר המאסטר:</b> המחשב כעת בוחר את הקלפים שלו לשולחן... מיד נתחיל בקרב!`;
+          }
+        } else if (G.phase === 'play') {
+          const activeSrc = getActivePlayerSource(myInfo);
+          if (myTurn) {
+            if (activeSrc === 'hand') {
+              const playable = myInfo.hand.filter(c => isCardPlayable(c));
+              if (playable.length === 0) {
+                step = 4;
+                title = '📥 שלב 3: לקיחת הערימה';
+                text = `אופס! אין לך קלף ביד שהוא שווה או גבוה יותר מ-<b>${RD[G.discardTop.rank]}${SS[G.discardTop.suit]}</b> שבראש הערימה.<br><br>
+                  מכיוון שאין לך מהלך חוקי, עליך <b>לקחת את כל הערימה</b> שבמרכז השולחן לתוך היד שלך.<br><br>
+                  לחץ על כפתור <b>'קח ערימה'</b> הכתום כדי להמשיך.`;
+                stepText = 'שלב 3 מתוך 6';
+                highlights = ['#pick-btn', '#disc-pile'];
+                coachTip = `💡 <b>עוזר המאסטר:</b> אין לך אף קלף חוקי ביד! לחץ על כפתור <b>'קח ערימה'</b> הכתום כדי לאסוף את הערימה.`;
+              } else {
+                step = 3;
+                title = '⚔️ שלב 2: מהלכים חוקיים וקלפים מיוחדים';
+                text = `התור שלך! לחץ על קלף מהיד שלך (למטה) כדי להניח אותו במרכז השולחן.<br><br>
+                  עליך לשחק קלף שהוא <b>שווה או גבוה יותר</b> מהקלף שבראש הערימה.<br><br>
+                  🌟 <b>קלפים מיוחדים שבידך:</b><br>
+                  • <b>2 (אתחול)</b>: מאתחל את הערימה (ניתן לשחק על כל קלף).<br>
+                  • <b>3 (שקוף)</b>: קלף שקוף שמחקה את הקלף שמתחתיו.<br>
+                  • <b>7 (מתחת)</b>: מאלץ את השחקן הבא לשחק 7 ומטה.<br>
+                  • <b>8 (דילוג)</b>: מדלג על תור השחקן הבא.<br>
+                  • <b>10 (שריפה)</b>: שורף ומעלים את הערימה ומקבל תור נוסף!`;
+                stepText = 'שלב 2 מתוך 6';
+                highlights = ['#human-hand .hand-inner', '#disc-pile'];
+
+                // Recommend move
+                const normalPlayable = playable.filter(c => c.rank !== 2 && c.rank !== 3 && c.rank !== 10);
+                let best = null;
+                if (normalPlayable.length > 0) {
+                  normalPlayable.sort((a, b) => a.rank - b.rank);
+                  best = normalPlayable[0];
+                } else {
+                  playable.sort((a, b) => getCardStrength(a) - getCardStrength(b));
+                  best = playable[0];
+                }
+
+                if (best) {
+                  const bestIdx = myInfo.hand.findIndex(c => c.rank === best.rank && c.suit === best.suit);
+                  if (bestIdx !== -1) {
+                    highlights.push('#human-hand div[data-hand="' + bestIdx + '"]');
+                  }
+                  const cardHtml = cFace(best, false, false);
+                  coachTip = `<span>💡 <b>עוזר המאסטר:</b> יש לך קלפים חוקיים! מומלץ לשחק את הקלף הנמוך והחוקי ביותר שלך:</span>
+                              <div class="coach-cards-row">${cardHtml}</div>`;
+
+                  // Check duplicate ranks
+                  const duplicates = myInfo.hand.filter(c => c.rank === best.rank);
+                  if (duplicates.length > 1) {
+                    coachTip += `<br>✨ <b>טיפ כפול:</b> יש לך ${duplicates.length} קלפים בעלי ערך <b>${RD[best.rank]}</b>. תוכל ללחוץ על כולם כדי לבחור ולשחק אותם יחד!`;
+                  }
+                }
+              }
+            } else if (activeSrc === 'faceup') {
+              step = 5;
+              title = '🃏 שלב 4: קלפי השולחן הגלויים';
+              text = `היד והקופה שלך התרוקנו לחלוטין! 🥳<br><br>
+                כעת עליך להתחיל לשחק עם <b>הקלפים הגלויים שעל השולחן</b>.<br><br>
+                בחר אחד מהם ושחק אותו לפי אותם החוקים (שווה או גבוה מראש הערימה).`;
+              stepText = 'שלב 4 מתוך 6';
+              highlights = ['#human-table'];
+
+              const playableSlots = myInfo.ts
+                .map((s, idx) => ({ card: s.faceup, idx }))
+                .filter(x => x.card !== null && isCardPlayable(x.card));
+
+              if (playableSlots.length === 0) {
+                coachTip = `💡 <b>עוזר המאסטר:</b> אין לך קלף שולחן גלוי חוקי לשחק! לחץ על כפתור <b>'קח ערימה'</b>.`;
+                highlights.push('#pick-btn');
+              } else {
+                playableSlots.sort((a, b) => a.card.rank - b.card.rank);
+                const bestSlot = playableSlots[0];
+                highlights.push('#human-table div[data-table-slot="' + bestSlot.idx + '"]');
+                const cardHtml = cFace(bestSlot.card, false, false);
+                coachTip = `<span>💡 <b>עוזר המאסטר:</b> מומלץ לשחק את הקלף הבא מהשולחן:</span>
+                            <div class="coach-cards-row">${cardHtml}</div>`;
+              }
+            } else if (activeSrc === 'facedown') {
+              step = 6;
+              title = '👁️‍🗨️ שלב 5: המשחק העיוור';
+              text = `נשארו לך רק הקלפים המוסתרים שעל השולחן! 🔥<br><br>
+                עליך לבחור קלף אחד מוסתר ולשחק אותו באופן עיוור מבלי לדעת מה הוא.<br><br>
+                אם יצא קלף חוקי - מצוין! אם לא חוקי - תאלץ לקחת את כל ערימת הקלפים ליד שלך.`;
+              stepText = 'שלב 5 מתוך 6';
+              highlights = ['#human-table'];
+              coachTip = `💡 <b>עוזר המאסטר:</b> שלב המשחק העיוור! לחץ על אחד משלושת הקלפים המוסתרים שעל השולחן וקווה שהוא חוקי.`;
+            }
+          } else {
+            step = 7;
+            title = '🤖 תור המחשב';
+            text = `המחשב חושב כעת על המהלך שלו... 🧠<br><br>
+              המתן עד שהמחשב ישחק את קלפיו והתור יחזור אליך.`;
+            stepText = 'שלב 2 מתוך 6';
+            coachTip = `💡 <b>עוזר המאסטר:</b> המתן למהלך של המחשב. מיד כשהתור יחזור אליך, אנתח שוב את הקלפים שלך.`;
+          }
+        } else if (G.phase === 'over') {
+          step = 8;
+          title = '🏆 שלב 6: סיום המשחק';
+          text = `המשחק הסתיים! 🎉<br><br>
+            הראשון שנפטר מכל קלפיו (כולל אלו שעל השולחן) מנצח במקום הראשון. האחרון שנשאר עם קלפים הוא ה**שיטהד** ומפסיד במשחק.<br><br>
+            תוכל ללחוץ על 'משחק נוסף' או לחזור ללובי.`;
+          stepText = 'שלב 6 מתוך 6';
+          coachTip = `💡 <b>עוזר המאסטר:</b> המשחק הסתיים! מקווה שהמדריך והעזרה שלי סייעו לך להבין את החוקים והאסטרטגיה של שיטהד. בהצלחה במשחקים הבאים!`;
+        }
+
+        // Show/hide based on step change
+        if (step !== currentTutorialStep) {
+          currentTutorialStep = step;
+          guideEl.classList.remove('hidden');
+          toggleEl.classList.add('hidden');
+        }
+
+        guideEl.querySelector('h3').textContent = title;
+        el('tutorial-content').innerHTML = text;
+        el('tutorial-step-indicator').textContent = stepText;
+
+        const coachTipEl = el('tutorial-coach-tip');
+        if (coachTip) {
+          coachTipEl.innerHTML = coachTip;
+          coachTipEl.classList.remove('hidden');
+        } else {
+          coachTipEl.classList.add('hidden');
+        }
+
+        // Apply highlights
+        highlights.forEach(selString => {
+          const targets = document.querySelectorAll(selString);
+          targets.forEach(target => {
+            target.classList.add('tutorial-highlight');
+          });
+        });
+      }
+
+      function clearTutorialHighlights() {
+        document.querySelectorAll('.tutorial-highlight').forEach(e => {
+          e.classList.remove('tutorial-highlight');
+        });
+      }
+
+      // Auto start setup
+      setup();
+
+      // Initialize sound mute from local storage
+      Snd.muted = localStorage.getItem('shithead_sound_muted') === '1';
+      updateMuteUI();
+      updateInstallUI();
+      updateOpenRoomsBadgeVisibility();
+
+      // Connect socket on load to receive open rooms list
+      connectSocket();
+
+      window.addEventListener('resize', () => {
+        if (G) render();
+      });
+
+    })();
+  </script>
+</body>
+</html>
