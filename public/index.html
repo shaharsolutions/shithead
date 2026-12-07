@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNQ7DFRKJX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-WNQ7DFRKJX');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>שיטהד אונליין – משחק שיטהד באינטרנט בחינם | Shithead Online</title>
@@ -228,7 +237,7 @@
         <a href="#faq">חוקים ושאלות</a>
       </nav>
 
-      <a href="/shithead/play" class="nav-cta">
+      <a href="/shithead/play" class="nav-cta" data-ga-cta="nav">
         <span>למשחק</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5"/>
@@ -279,7 +288,7 @@
           </p>
 
           <div class="hero-actions hero-stagger hero-stagger-5">
-            <a href="/shithead/play" class="btn-primary">
+            <a href="/shithead/play" class="btn-primary" data-ga-cta="hero">
               <span>יאללה, משחקים שיטהד</span>
               <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 12H5"/>
@@ -536,7 +545,7 @@
             </div>
 
             <div>
-              <a href="/shithead/play" class="btn-primary">
+              <a href="/shithead/play" class="btn-primary" data-ga-cta="game_preview">
                 <span>להתחלת משחק</span>
                 <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M19 12H5"/>
@@ -773,7 +782,7 @@
               </summary>
               <div class="faq-answer">
                 <p>
-                  נכנסים ל<a href="/shithead/play">עמוד המשחק</a>, מזינים שם שחקן, בוחרים במצב "חדר עם חברים" ומספר שחקנים (2 עד 4) ולוחצים על "התחל משחק". המשחק יוצר קוד חדר בן 4 אותיות שאפשר לשלוח לחברים – ואפשר גם להגן על החדר בסיסמה, להצטרף לחדר פתוח קיים או להפעיל צ'אט קולי מובנה.
+                  נכנסים ל<a href="/shithead/play" data-ga-cta="faq">עמוד המשחק</a>, מזינים שם שחקן, בוחרים במצב "חדר עם חברים" ומספר שחקנים (2 עד 4) ולוחצים על "התחל משחק". המשחק יוצר קוד חדר בן 4 אותיות שאפשר לשלוח לחברים – ואפשר גם להגן על החדר בסיסמה, להצטרף לחדר פתוח קיים או להפעיל צ'אט קולי מובנה.
                 </p>
               </div>
             </details>
@@ -871,7 +880,7 @@
           </p>
 
           <div class="closing-cta-wrap">
-            <a href="/shithead/play" class="btn-primary">
+            <a href="/shithead/play" class="btn-primary" data-ga-cta="closing">
               <span>בואו נשחק</span>
               <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 12H5"/>
@@ -891,7 +900,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links">
-        <a href="/shithead/play">כניסה למשחק</a>
+        <a href="/shithead/play" data-ga-cta="footer">כניסה למשחק</a>
         <a href="#nostalgia">זיכרונות מהטיול</a>
         <a href="#game-preview">תצוגה מקדימה</a>
         <a href="#share">שיתוף עם חברים</a>
@@ -937,6 +946,33 @@
         revealEls.forEach(function (el) { observer.observe(el); });
       }
 
+      function trackEvent(eventName, params) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      }
+
+      // Track Play CTA clicks by section
+      document.querySelectorAll('[data-ga-cta]').forEach(function (ctaEl) {
+        ctaEl.addEventListener('click', function () {
+          trackEvent('play_cta_click', {
+            cta_location: ctaEl.getAttribute('data-ga-cta')
+          });
+        });
+      });
+
+      // Track FAQ question expansions
+      document.querySelectorAll('.faq-item').forEach(function (faqEl) {
+        faqEl.addEventListener('toggle', function () {
+          if (faqEl.open) {
+            const titleEl = faqEl.querySelector('.faq-question span');
+            trackEvent('faq_expand', {
+              question: titleEl ? titleEl.textContent.trim() : ''
+            });
+          }
+        });
+      });
+
       // Real game preview switcher (Desktop / Mobile)
       const previewTabs = document.querySelectorAll('[data-preview-target]');
       const desktopPanel = document.getElementById('panel-desktop');
@@ -953,6 +989,7 @@
             desktopPanel.hidden = target !== 'desktop';
             mobilePanel.hidden = target !== 'mobile';
           }
+          trackEvent('preview_device_switch', { device_view: target });
         });
       });
 
@@ -967,6 +1004,13 @@
       if (whatsappBtn) {
         const shareText = 'זוכרים את הערבים של שיטהד בהוסטל? מצאתי שיטהד אונליין ישר מהדפדפן – בואו לעוד סיבוב אחד כמו פעם: ' + shareUrl;
         whatsappBtn.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+        whatsappBtn.addEventListener('click', function () {
+          trackEvent('share', {
+            method: 'whatsapp',
+            content_type: 'landing_page',
+            item_id: 'shithead_landing'
+          });
+        });
       }
 
       // Copy Link button with contextual icon transition & accessible announcement
@@ -995,6 +1039,11 @@
 
       function markCopied() {
         if (!copyBtn || !copyLabel) return;
+        trackEvent('share', {
+          method: 'copy_link',
+          content_type: 'landing_page',
+          item_id: 'shithead_landing'
+        });
         copyBtn.classList.add('is-copied');
         copyLabel.textContent = 'הקישור הועתק!';
         if (copyLive) {
