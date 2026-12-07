@@ -44,6 +44,10 @@
         }
       },
       {
+        "source": "/rules",
+        "destination": "/rules.html"
+      },
+      {
         "source": "/play",
         "destination": "/play.html"
       },

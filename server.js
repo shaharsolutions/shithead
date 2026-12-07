@@ -103,9 +103,17 @@ function createAppRouter() {
     setHtmlCache(res);
     if (hasLegacyGameThemeQuery(req.query)) {
       res.setHeader('X-Robots-Tag', 'noindex, follow');
+      res.setHeader('Link', '<https://shaharsolutions.com/shithead/play>; rel="canonical"');
       return res.sendFile(path.join(PUBLIC_DIR, 'play.html'));
     }
+    res.setHeader('Link', '<https://shaharsolutions.com/shithead>; rel="canonical"');
     res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  });
+
+  router.get(['/rules', '/rules/'], (req, res) => {
+    setHtmlCache(res);
+    res.setHeader('Link', '<https://shaharsolutions.com/shithead/rules>; rel="canonical"');
+    res.sendFile(path.join(PUBLIC_DIR, 'rules.html'));
   });
 
   router.get(['/landing', '/welcome'], (req, res) => {
@@ -117,6 +125,7 @@ function createAppRouter() {
     const normalized = req.path.replace(/\/+$/, '').toLowerCase() || '/';
     if (GAME_ROUTE_PATHS.has(normalized) || normalized.startsWith('/play/')) {
       setHtmlCache(res);
+      res.setHeader('Link', '<https://shaharsolutions.com/shithead/play>; rel="canonical"');
       if (normalized !== '/play') {
         res.setHeader('X-Robots-Tag', 'noindex, follow');
       }
